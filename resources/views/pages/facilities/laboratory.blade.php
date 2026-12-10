@@ -1,0 +1,14 @@
+{{-- Facility page. Content and photos: resources/data/facilities.php (slug "laboratory"). --}}
+@extends('layouts.app')
+
+@php
+    $facility = collect(include resource_path('data/facilities.php'))->firstWhere('slug', 'laboratory');
+@endphp
+
+@section('title', $facility['title'] . ' | Sudarshan Central School, Kankarbagh, Patna')
+@section('meta_description', $facility['summary'])
+
+@section('content')
+    <x-layout.nav :page="'Facilities / ' . $facility['title']" />
+    <x-facilities.detail slug="laboratory" />
+@endsection

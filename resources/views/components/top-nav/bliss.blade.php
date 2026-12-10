@@ -1,0 +1,100 @@
+<section class="bg-white text-[#0045B5]">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+
+
+        <h2 class="text-center text-3xl font-serif font-light mb-10 relative">
+            <span class="px-4 relative z-10 bg-white">BLISS</span>
+            <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>
+        </h2>
+
+
+        <section class="text-[#0045B5] font-sans leading-relaxed px-4">
+
+
+            <div class="flex justify-center space-x-4 mb-8">
+                <button
+                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition active"
+                    data-year="all">All Bliss</button>
+                <button
+                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition active"
+                    data-year="2024">2024</button>
+                <button
+                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition"
+                    data-year="2023">2023</button>
+                <button
+                    class="tab-btn px-5 py-2 font-semibold text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white transition"
+                    data-year="2022">2022</button>
+            </div>
+
+
+            <div id="magazine-container" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+                <!-- 2024 Magazines -->
+                <div class="magazine-card" data-year="2024">
+                    <a href="https://www.aeee.in/wp-content/uploads/2020/08/Sample-pdf.pdf" target="_blank">
+                        <div class="border overflow-hidden transition">
+                            <img src="/image/placeholder.svg" class="w-full object-cover">
+                        </div>
+                    </a>
+                </div>
+
+                <div class="magazine-card" data-year="2024">
+                    <a href="https://www.aeee.in/wp-content/uploads/2020/08/Sample-pdf.pdf" target="_blank">
+                        <div class="border overflow-hidden transition">
+                            <img src="/image/placeholder.svg" class="w-full object-cover">
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 2023 Magazines -->
+                <div class="magazine-card" data-year="2023">
+                    <a href="https://www.aeee.in/wp-content/uploads/2020/08/Sample-pdf.pdf" target="_blank">
+                        <div class="border overflow-hidden transition">
+                            <img src="/image/placeholder.svg" class="w-full object-cover">
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 2022 Magazines -->
+                <div class="magazine-card" data-year="2022">
+                    <a href="https://www.aeee.in/wp-content/uploads/2020/08/Sample-pdf.pdf" target="_blank">
+                        <div class="border overflow-hidden transition">
+                            <img src="/image/placeholder.svg" class="w-full object-cover">
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+
+            <script>
+                const tabs = document.querySelectorAll(".tab-btn");
+                const cards = document.querySelectorAll(".magazine-card");
+
+                tabs.forEach(tab => {
+                    tab.addEventListener("click", () => {
+                        tabs.forEach(t => t.classList.remove("bg-[#0045B5]", "text-white", "active"));
+                        tabs.forEach(t => t.classList.add("text-[#0045B5]"));
+
+                        tab.classList.add("bg-[#0045B5]", "text-white");
+
+                        const year = tab.getAttribute("data-year");
+
+                        cards.forEach(card => {
+                            if (year === "all") {
+                                card.classList.remove("hidden");
+                            } else {
+                                card.classList.add("hidden");
+                                if (card.getAttribute("data-year") === year) {
+                                    card.classList.remove("hidden");
+                                }
+                            }
+                        });
+                    });
+                });
+
+                document.querySelector('.tab-btn[data-year="all"]').click();
+            </script>
+        </section>
+
+    </div>
+</section>

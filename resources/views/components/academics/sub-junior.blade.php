@@ -29,7 +29,7 @@
                 </p>
 
                 <p class="text-base leading-relaxed text-justify">
-                   The Primary School Programme at our English medium CBSE school in Patna focuses on the child’s unique potential both inside and outside the classroom and is delivered using the Litera Octave Approach.
+                   The Primary School Programme at our English medium CBSE school in Patna focuses on the child’s unique potential both inside and outside the classroom.
 
 
                 </p>

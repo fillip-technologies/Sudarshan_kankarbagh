@@ -25,9 +25,7 @@
                 Age Criteria for Admission
             </div>
 
-            <div class="mb-12 px-2 md:px-6 text-center">
-                <img src="/image/Litera-valley.png" alt="School Classes Graphic" class="w-full " />
-            </div>
+            <p class="mb-12 px-2 md:px-6 text-slate-700">Please contact the school office for the age criteria for each class: <a href="tel:+919204759402" class="font-semibold text-[#0045B5] hover:underline">+91 9204759402</a>.</p>
 
         </div>
 
@@ -46,33 +44,9 @@
             </div>
         </div>
 
-        <div>
-            <div
-                class="text-lg bg-[#0045B5] text-white px-4 py-2 mb-6 border-l-4 border-yellow-300 uppercase tracking-wide">
-                Documents to be kept at school for safekeeping
-            </div>
-
-            <div class="space-y-6 px-2 md:px-6">
-
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/Litera-valley-image-3.jpg" alt="School Classes Graphic" class="w-full " />
-                </div>
-            </div>
-        </div>
         
-         <div>
-            <!--<div-->
-            <!--    class="text-lg bg-[#0045B5] text-white px-4 py-2 mb-6 border-l-4 border-yellow-300 uppercase tracking-wide">-->
-            <!--    Documents to be kept at school for safekeeping-->
-            <!--</div>-->
-
-            <div class="space-y-6 px-2 md:px-6">
-
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/LVS-Enquiry.jpeg" alt="School Classes Graphic" class="w-full " />
-                </div>
-            </div>
-        </div>
+        
+         
 
         <!-- CTA Buttons -->
         <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-6">
@@ -80,7 +54,7 @@
             <!--    class="px-6 py-3 text-white bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5]  text-sm font-semibold transition">-->
             <!--    Enquiry Now-->
             <!--</button>-->
-             <a href="https://lvs.mymschool.com/school/online-enquiry-form?schoolId=cddedd96-97df-4758-8d86-9b885db1d422"
+             <a href="#open-enquiry"
                 class="px-6 py-3 text-white bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5]  text-sm font-semibold transition">
                 Enquiry Now
             </a>

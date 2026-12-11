@@ -42,7 +42,6 @@
     <x-home.founder-message />
     <x-home.trustees />
     {{-- Hidden for now (old "Learning Begins With Us" About section). Remove the comment marks to show it again. --}}
-    {{-- <x-home.new-about /> --}}
     <x-home.facilities />
     <x-home.insights />
     <x-home.mission-vision />

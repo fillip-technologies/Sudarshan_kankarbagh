@@ -12,8 +12,8 @@
     $trustees = [
         ['name' => 'Dr. Coomar Arunodaya', 'role' => 'Managing Trustee', 'photo' => 'home/truste-1.jpg', 'focus' => '50% 12%'],
         ['name' => 'Rajni Singh',          'role' => 'Managing Trustee', 'photo' => 'home/truste-2.jpg', 'focus' => '50% 25%'],
-        ['name' => 'Ashirwad Sudarshan',   'role' => 'Managing Trustee', 'photo' => 'home/truste-4.png', 'focus' => '50% 22%'],
-        ['name' => 'Ayushman Sudarshan',   'role' => 'Managing Trustee', 'photo' => 'home/truste-5.png', 'focus' => '50% 22%'],
+        ['name' => 'Ashirwad Sudarshan',   'role' => 'Managing Trustee', 'photo' => 'home/truste-4.jpg', 'focus' => '50% 22%'],
+        ['name' => 'Ayushman Sudarshan',   'role' => 'Managing Trustee', 'photo' => 'home/truste-5.jpg', 'focus' => '50% 22%'],
     ];
 
     // Card on the left, in place of the old "Managing Trustees" text list (2026-12-10).

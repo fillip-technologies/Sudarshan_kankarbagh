@@ -2,209 +2,168 @@
 
 @section('title', 'Dashboard')
 
+{{--
+    Admin dashboard: totals (with "last 7 days") and the 5 latest entries of each form.
+    Data comes from the dashboard route in routes/admin.php.
+    Enquiry = enenquiries table, Feedback = feedbacks, Career applications = careers, open jobs = career_openings.
+--}}
 @section('content')
-                
-                
-                <!-- Stats Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div class="stat-card bg-white rounded-xl shadow p-6 border-l-4 border-primary transition duration-300">
-                        <div class="flex justify-between">
-                            <div>
-                                <p class="text-gray-500">Total Venues</p>
-                                <h3 class="text-2xl font-bold text-dark mt-2">86</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                                <i class="fas fa-building text-primary text-xl"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4">
-                            <span class="text-sm text-green-600 font-medium">
-                                <i class="fas fa-arrow-up"></i> 12.5%
-                            </span>
-                            <span class="text-gray-500 text-sm ml-2">Since last month</span>
-                        </div>
-                    </div>
+@php
+    $cards = [
+        ['Enquiries', $stats['enquiries'], 'fa-clipboard-list', url('list/enquiry')],
+        ['Feedback', $stats['feedback'], 'fa-comment-dots', route('admin.feedback.index')],
+        ['Job Applications', $stats['careers'], 'fa-file-signature', url('career/list')],
+    ];
+    $ratingOrder = \App\Models\Feedback::SATISFACTION;
+    $ratingTotal = max(1, $ratings->sum());
+    $ratingColor = ['Excellent' => 'bg-green-500', 'Very Good' => 'bg-emerald-400', 'Good' => 'bg-[#0045B5]', 'Average' => 'bg-yellow-400', 'Poor' => 'bg-red-500'];
+    $th = 'px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-gray-500';
+    $td = 'px-4 py-3 border-t border-gray-100';
+@endphp
 
-                    <div class="stat-card bg-white rounded-xl shadow p-6 border-l-4 border-secondary transition duration-300">
-                        <div class="flex justify-between">
-                            <div>
-                                <p class="text-gray-500">Active Bookings</p>
-                                <h3 class="text-2xl font-bold text-dark mt-2">42</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                                <i class="fas fa-calendar-check text-secondary text-xl"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4">
-                            <span class="text-sm text-green-600 font-medium">
-                                <i class="fas fa-arrow-up"></i> 8.3%
-                            </span>
-                            <span class="text-gray-500 text-sm ml-2">Since last month</span>
-                        </div>
-                    </div>
+<div class="space-y-6">
 
-                    <div class="stat-card bg-white rounded-xl shadow p-6 border-l-4 border-purple-500 transition duration-300">
-                        <div class="flex justify-between">
-                            <div>
-                                <p class="text-gray-500">New Vendors</p>
-                                <h3 class="text-2xl font-bold text-dark mt-2">24</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center">
-                                <i class="fas fa-users text-purple-500 text-xl"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4">
-                            <span class="text-sm text-green-600 font-medium">
-                                <i class="fas fa-arrow-up"></i> 5.2%
-                            </span>
-                            <span class="text-gray-500 text-sm ml-2">Since last month</span>
-                        </div>
-                    </div>
+    {{-- Welcome strip --}}
+    <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#0045B5] p-6 text-white shadow">
+        <div>
+            <h1 class="text-2xl font-bold">Welcome to the Admin Panel</h1>
+            <p class="mt-1 text-white/80">Here is what came in through the website forms.</p>
+        </div>
+        <p class="text-sm text-white/80"><i class="far fa-calendar mr-1 text-yellow-400"></i>{{ now()->format('l, d M Y') }}</p>
+    </div>
 
-                    <div class="stat-card bg-white rounded-xl shadow p-6 border-l-4 border-yellow-400 transition duration-300">
-                        <div class="flex justify-between">
-                            <div>
-                                <p class="text-gray-500">Avg. Rating</p>
-                                <h3 class="text-2xl font-bold text-dark mt-2">4.65</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-full bg-yellow-400/10 flex items-center justify-center">
-                                <i class="fas fa-star text-yellow-400 text-xl"></i>
-                            </div>
-                        </div>
-                        <div class="mt-4">
-                            <span class="text-sm text-green-600 font-medium">
-                                <i class="fas fa-arrow-up"></i> 0.3%
-                            </span>
-                            <span class="text-gray-500 text-sm ml-2">Since last month</span>
-                        </div>
+    {{-- Totals --}}
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        @foreach ($cards as [$label, $s, $fa, $href])
+            <a href="{{ $href }}" class="block rounded-xl border-l-4 border-[#0045B5] bg-white p-6 shadow transition hover:-translate-y-0.5 hover:shadow-lg">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-gray-500">{{ $label }}</p>
+                        <h3 class="mt-2 text-3xl font-bold text-gray-800">{{ $s['total'] }}</h3>
                     </div>
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#0045B5]/10 text-xl text-[#0045B5]"><i class="fas {{ $fa }}"></i></span>
                 </div>
+                <p class="mt-4 text-sm">
+                    <span class="font-semibold {{ $s['week'] ? 'text-green-600' : 'text-gray-400' }}">+{{ $s['week'] }}</span>
+                    <span class="text-gray-500">in the last 7 days</span>
+                </p>
+            </a>
+        @endforeach
 
-                <!-- Charts and Tables -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                    <!-- Revenue Chart -->
-                    <div class="bg-white rounded-xl shadow p-6">
-                        <div class="flex justify-between items-center mb-6">
-                            <h2 class="text-lg font-semibold text-dark">Revenue Overview</h2>
-                            <div>
-                                <button class="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-lg">Monthly</button>
-                                <button class="text-sm hover:bg-gray-100 px-3 py-1 rounded-lg">Yearly</button>
-                            </div>
-                        </div>
-                        <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-500">Revenue chart visualization</p>
-                        </div>
-                    </div>
-
-                    <!-- Recent Bookings -->
-                    <div class="bg-white rounded-xl shadow p-6">
-                        <h2 class="text-lg font-semibold text-dark mb-6">Recent Bookings</h2>
-                        <div class="overflow-x-auto">
-                            <table class="w-full">
-                                <thead>
-                                    <tr class="text-left text-gray-500 text-sm border-b">
-                                        <th class="pb-3">Customer</th>
-                                        <th class="pb-3">Venue</th>
-                                        <th class="pb-3">Date</th>
-                                        <th class="pb-3">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="border-b text-sm">
-                                        <td class="py-3">Amit Sharma</td>
-                                        <td class="py-3">The Grand Ballroom</td>
-                                        <td class="py-3">15 Aug, 2025</td>
-                                        <td class="py-3">
-                                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Confirmed</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="border-b text-sm">
-                                        <td class="py-3">Priya Singh</td>
-                                        <td class="py-3">Sunset Resort</td>
-                                        <td class="py-3">22 Aug, 2025</td>
-                                        <td class="py-3">
-                                            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">Pending</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="border-b text-sm">
-                                        <td class="py-3">Raj Kumar</td>
-                                        <td class="py-3">Heritage Banquet</td>
-                                        <td class="py-3">5 Sep, 2025</td>
-                                        <td class="py-3">
-                                            <span class="px-2 py-1 bg-[#0045B5]/10 text-[#0045B5]/90 rounded-full text-xs">Deposit Paid</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="border-b text-sm">
-                                        <td class="py-3">Neha Patel</td>
-                                        <td class="py-3">Royal Palace Hotel</td>
-                                        <td class="py-3">12 Sep, 2025</td>
-                                        <td class="py-3">
-                                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Confirmed</span>
-                                        </td>
-                                    </tr>
-                                    <tr class="text-sm">
-                                        <td class="py-3">Vikram Mehta</td>
-                                        <td class="py-3">Crystal Gardens</td>
-                                        <td class="py-3">18 Sep, 2025</td>
-                                        <td class="py-3">
-                                            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">Pending</span>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+        <a href="{{ route('admin.career-openings.index') }}" class="block rounded-xl border-l-4 border-yellow-400 bg-white p-6 shadow transition hover:-translate-y-0.5 hover:shadow-lg">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="text-gray-500">Open Jobs</p>
+                    <h3 class="mt-2 text-3xl font-bold text-gray-800">{{ $openJobs }}</h3>
                 </div>
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-yellow-400/20 text-xl text-yellow-500"><i class="fas fa-user-tie"></i></span>
+            </div>
+            <p class="mt-4 text-sm text-gray-500">Shown on the Careers page</p>
+        </a>
+    </div>
 
-                <!-- Recent Reviews -->
-                <div class="bg-white rounded-xl shadow p-6">
-                    <h2 class="text-lg font-semibold text-dark mb-6">Recent Reviews</h2>
-                    <div class="space-y-4">
-                        <div class="border-b pb-4">
-                            <div class="flex justify-between">
-                                <h3 class="font-medium">The Grand Ballroom</h3>
-                                <div class="flex text-yellow-400">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                            </div>
-                            <p class="text-gray-600 text-sm mt-2">"Excellent venue with spacious halls and professional staff. Highly recommended!"</p>
-                            <p class="text-gray-500 text-xs mt-2">- Amit Sharma, 2 days ago</p>
-                        </div>
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
 
-                        <div class="border-b pb-4">
-                            <div class="flex justify-between">
-                                <h3 class="font-medium">Sunset Resort</h3>
-                                <div class="flex text-yellow-400">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="far fa-star"></i>
-                                </div>
-                            </div>
-                            <p class="text-gray-600 text-sm mt-2">"Beautiful location but the catering could be improved. Overall a good experience."</p>
-                            <p class="text-gray-500 text-xs mt-2">- Priya Singh, 4 days ago</p>
-                        </div>
+        {{-- Latest enquiries --}}
+        <div class="rounded-xl bg-white shadow xl:col-span-2">
+            <div class="flex items-center justify-between p-5">
+                <h2 class="text-lg font-semibold text-gray-800"><i class="fas fa-clipboard-list mr-2 text-[#0045B5]"></i>Latest Enquiries</h2>
+                <a href="{{ url('list/enquiry') }}" class="text-sm font-medium text-[#0045B5] hover:underline">View all</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-50"><tr>
+                        <th class="{{ $th }}">Student</th><th class="{{ $th }}">Class</th><th class="{{ $th }}">Mobile</th><th class="{{ $th }}">Location</th><th class="{{ $th }}">Date</th>
+                    </tr></thead>
+                    <tbody>
+                        @forelse ($enquiries as $e)
+                            <tr class="hover:bg-gray-50">
+                                <td class="{{ $td }} font-medium text-gray-800">{{ $e->student_name }}</td>
+                                <td class="{{ $td }}">{{ $e->class }}</td>
+                                <td class="{{ $td }}"><a href="tel:{{ $e->mobile_number }}" class="text-[#0045B5] hover:underline">{{ $e->mobile_number }}</a></td>
+                                <td class="{{ $td }}">{{ $e->current_location }}</td>
+                                <td class="{{ $td }} whitespace-nowrap text-gray-500">{{ $e->created_at?->format('d M Y') }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="5" class="{{ $td }} py-6 text-center text-gray-400">No enquiries yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-                        <div>
-                            <div class="flex justify-between">
-                                <h3 class="font-medium">Crystal Gardens</h3>
-                                <div class="flex text-yellow-400">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star-half-alt"></i>
-                                </div>
-                            </div>
-                            <p class="text-gray-600 text-sm mt-2">"The garden setup was perfect for our outdoor wedding. The staff was very accommodating."</p>
-                            <p class="text-gray-500 text-xs mt-2">- Neha Patel, 1 week ago</p>
+        {{-- Feedback ratings --}}
+        <div class="rounded-xl bg-white p-5 shadow">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800"><i class="fas fa-star mr-2 text-yellow-400"></i>Feedback Ratings</h2>
+                <span class="text-sm text-gray-500">{{ $ratings->sum() }} total</span>
+            </div>
+            <div class="mt-5 space-y-4">
+                @foreach ($ratingOrder as $r)
+                    @php $n = $ratings[$r] ?? 0; @endphp
+                    <div>
+                        <div class="flex justify-between text-sm"><span class="text-gray-700">{{ $r }}</span><span class="font-semibold text-gray-800">{{ $n }}</span></div>
+                        <div class="mt-1 h-2 rounded-full bg-gray-100">
+                            <div class="h-2 rounded-full {{ $ratingColor[$r] ?? 'bg-[#0045B5]' }}" style="width: {{ round($n / $ratingTotal * 100) }}%"></div>
                         </div>
                     </div>
-                </div>
-                @endsection
-            
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Latest feedback --}}
+        <div class="rounded-xl bg-white shadow xl:col-span-2">
+            <div class="flex items-center justify-between p-5">
+                <h2 class="text-lg font-semibold text-gray-800"><i class="fas fa-comment-dots mr-2 text-[#0045B5]"></i>Latest Feedback</h2>
+                <a href="{{ route('admin.feedback.index') }}" class="text-sm font-medium text-[#0045B5] hover:underline">View all</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-50"><tr>
+                        <th class="{{ $th }}">Name</th><th class="{{ $th }}">You Are</th><th class="{{ $th }}">Type</th><th class="{{ $th }}">Area</th><th class="{{ $th }}">Rating</th><th class="{{ $th }}">Date</th>
+                    </tr></thead>
+                    <tbody>
+                        @forelse ($feedbacks as $f)
+                            <tr class="hover:bg-gray-50">
+                                <td class="{{ $td }} font-medium text-gray-800">{{ $f->name }}</td>
+                                <td class="{{ $td }}">{{ $f->you_are }}</td>
+                                <td class="{{ $td }}">{{ $f->feedback_type }}</td>
+                                <td class="{{ $td }}">{{ $f->area }}</td>
+                                <td class="{{ $td }}"><span class="rounded px-2 py-0.5 text-xs font-semibold text-white {{ $ratingColor[$f->satisfaction] ?? 'bg-gray-400' }}">{{ $f->satisfaction }}</span></td>
+                                <td class="{{ $td }} whitespace-nowrap text-gray-500">{{ $f->created_at?->format('d M Y') }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6" class="{{ $td }} py-6 text-center text-gray-400">No feedback yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {{-- Latest job applications --}}
+        <div class="rounded-xl bg-white shadow">
+            <div class="flex items-center justify-between p-5">
+                <h2 class="text-lg font-semibold text-gray-800"><i class="fas fa-file-signature mr-2 text-[#0045B5]"></i>Job Applications</h2>
+                <a href="{{ url('career/list') }}" class="text-sm font-medium text-[#0045B5] hover:underline">View all</a>
+            </div>
+            <ul>
+                @forelse ($careers as $c)
+                    <li class="flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
+                        <div class="min-w-0">
+                            <p class="truncate font-medium text-gray-800">{{ $c->name }}</p>
+                            <p class="truncate text-xs text-gray-500">{{ $c->email }} · {{ $c->phone }}</p>
+                        </div>
+                        @if ($c->resume)
+                            <a href="{{ asset($c->resume) }}" target="_blank" class="shrink-0 rounded bg-[#0045B5]/10 px-2 py-1 text-xs font-semibold text-[#0045B5] hover:bg-[#0045B5] hover:text-white">
+                                <i class="fas fa-file-arrow-down mr-1"></i>Resume
+                            </a>
+                        @endif
+                    </li>
+                @empty
+                    <li class="border-t border-gray-100 px-5 py-6 text-center text-sm text-gray-400">No applications yet.</li>
+                @endforelse
+            </ul>
+        </div>
+    </div>
+</div>
+@endsection

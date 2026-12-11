@@ -32,7 +32,7 @@ class GalleryController extends Controller
             foreach ($request->file('images') as $file) {
                 $filename = time().'_'.$file->getClientOriginalName();
                 $file->move(public_path('gallery'), $filename);
-                $images[] = 'gallery/'.$filename; // store relative path
+                $images[] = 'gallery/' . basename(\App\Support\ImageOptimizer::shrink(public_path('gallery/' . $filename), 1920, 82, true)); // shrunk, relative path
             }
         }
 
@@ -66,7 +66,7 @@ class GalleryController extends Controller
             foreach ($request->file('images') as $file) {
                 $filename = time().'_'.$file->getClientOriginalName();
                 $file->move(public_path('gallery'), $filename); // save in public/gallery
-                $images[] = 'gallery/'.$filename; // store relative path in DB
+                $images[] = 'gallery/' . basename(\App\Support\ImageOptimizer::shrink(public_path('gallery/' . $filename), 1920, 82, true)); // shrunk, relative path in DB
             }
         }
 

@@ -127,7 +127,7 @@
         {{-- Phone menu order (2026-12-10) matches the navbar: Home, About Us, Academics, Feedback, Facilities, News & Events, Image Gallery, Admission, Contact Us. Co-Curricular and Download removed. --}}
         <!-- FEEDBACK -->
         <li class="bg-[#0045B5] border border-white/30 px-4 py-2 hover:bg-yellow-300 group transition-colors duration-300">
-            <a href="#" onclick="return false;" title="Coming soon" class="flex items-center gap-4">
+            <a href="{{ url('/feedback') }}" class="flex items-center gap-4">
                 <i class="fas fa-comment-dots text-white w-6 text-center group-hover:text-[#0045B5] transition-colors duration-300"></i>
                 <span class="text-white group-hover:text-[#0045B5] transition-colors duration-300">FEEDBACK</span>
             </a>

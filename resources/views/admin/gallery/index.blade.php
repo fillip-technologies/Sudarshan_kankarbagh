@@ -24,7 +24,8 @@
                          class="h-40 w-full object-cover">
                     @endif     
                     <div class="p-4">
-                        <h5 class="text-lg font-semibold text-gray-800">{{ $gallery->title }}</h5>
+                        <h5 class="text-lg font-semibold text-gray-800">{{ $gallery->alt_text ?: $gallery->gallery_type }}</h5>
+                        <p class="text-xs uppercase tracking-wide text-[#0045B5]">{{ $gallery->gallery_type }}</p>
                         <p class="text-sm text-gray-600">{{ Str::limit($gallery->description, 50) }}</p>
                         <div class="flex justify-between items-center mt-3">
                             <a href="{{ route('admin.gallery.edit', $gallery->id) }}" 

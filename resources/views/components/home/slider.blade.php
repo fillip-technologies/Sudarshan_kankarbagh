@@ -14,6 +14,10 @@
 
  <!-- Hero Section with Image Carousel -->
 @props(['sliders'])
+{{-- The slides are drawn by Alpine (after its script loads); this tells the browser to start loading the first one at once --}}
+@if ($sliders->count())
+    <link rel="preload" as="image" href="{{ asset($sliders->first()->slider_img) }}" fetchpriority="high">
+@endif
 <section
     x-data="{
         activeSlide: 0,
@@ -27,9 +31,22 @@
             setInterval(() => {
                 this.activeSlide = (this.activeSlide + 1) % this.slides.length;
             }, 5000);
+        },
+
+        // Laptop/desktop (lg+): the hero fills the first screen exactly (screen height minus the real header height),
+        // so the next section no longer peeks in at the bottom (2026-12-11). Phones/tablets keep the class height below.
+        fitHeight() {
+            const set = () => {
+                const header = document.querySelector('header');
+                this.$el.style.height = (window.innerWidth >= 1024 && header)
+                    ? Math.max(440, window.innerHeight - header.getBoundingClientRect().height) + 'px'
+                    : '';
+            };
+            set();
+            window.addEventListener('resize', set);
         }
     }"
-    x-init="startCarousel"
+    x-init="startCarousel(); fitHeight()"
     class="relative w-full h-[calc(100vh-11rem)] min-h-[440px] overflow-hidden">
 
      <!-- Carousel Images -->
@@ -37,7 +54,7 @@
          <div x-show="activeSlide === index" x-transition:enter="transition-opacity duration-1000"
              x-transition:enter-start="opacity-60" x-transition:enter-end="opacity-100"
              class="absolute top-0 left-0 w-full h-full z-0">
-             <img :src="slide.image" alt="Slide Image" class="w-full h-full object-cover">
+             <img :src="slide.image" :alt="slide.heading" :fetchpriority="index === 0 ? 'high' : 'low'" decoding="async" class="w-full h-full object-cover">
          </div>
      </template>
 

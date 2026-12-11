@@ -11,7 +11,9 @@
             @csrf
             <div>
                 <label class="block mb-1 font-medium">Notice</label>
-                <textarea name="notice" id="notice" rows="3" class="w-full border rounded p-2">{{ old('notice') }}</textarea>
+                {{-- Plain text box (no editor toolbar, 2026-12-11) --}}
+                <textarea name="notice" id="notice" rows="6" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-[#0045B5]/30">{{ old('notice') }}</textarea>
+                <p class="mt-1 text-xs text-gray-500">Plain text. Press Enter for a new line.</p>
                 @error('notice') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
 
@@ -23,13 +25,7 @@
                 @error('attachment') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
 
-            <div>
-                <label class="block mb-1 font-medium">Or a web link <span class="font-normal text-gray-500">(optional)</span></label>
-                <input type="text" name="link" value="{{ old('link') }}" placeholder="https://..."
-                    class="w-full border rounded p-2">
-                <p class="mt-1 text-xs text-gray-500">Used only when no file is attached.</p>
-                @error('link') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
-            </div>
+            {{-- "Or a web link" field removed on request (2026-12-11). Notices take an image or PDF only. --}}
 
             <div>
                 {{-- Every notice added here goes to the homepage "Notices" list and the Notices pages (type v). --}}
@@ -43,12 +39,4 @@
     </div>   
 </div>
 
-<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
-<script>
-    ClassicEditor
-        .create(document.querySelector('#notice'))
-        .catch(error => {
-            console.error(error);
-        });
-</script>
 @endsection

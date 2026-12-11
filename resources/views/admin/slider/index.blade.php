@@ -16,7 +16,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @foreach($sliders as $slider)
                 <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-                    <img src="{{ $slider->slider_img }}" 
+                    <img src="{{ asset($slider->slider_img) }}" 
                          alt="Slider Image" 
                          class="w-full h-40 object-cover">
 

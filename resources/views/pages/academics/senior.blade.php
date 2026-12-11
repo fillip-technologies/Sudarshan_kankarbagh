@@ -6,7 +6,7 @@
 @section('meta')
 <!--Canonical tag:  -->
 
-<link rel="canonical" href="https://www.literavalleyschool.in/senior" />
+<link rel="canonical" href="{{ url('') }}/senior" />
 
 
 
@@ -15,10 +15,10 @@
 
 <meta name="twitter:title" content="
 Best Senior Secondary School in Patna for SSP & SSSP Program"/>
-    <meta name="twitter:url" content="https://www.literavalleyschool.in/senior"/>
+    <meta name="twitter:url" content="{{ url('') }}/senior"/>
     <meta name="twitter: description"
         content "Enroll in SSP & SSSP at the Best Senior Secondary School in Patna for advanced learning, expert guidance, and holistic academic growth."/>
-    <meta name="twitter:image" content="https://www.literavalleyschool.in/image/3.%20SSP/1.jpg"/>
+    <meta name="twitter:image" content="{{ asset('facilities/campus-1.jpg') }}"/>
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./assets/css/style.css">
 
@@ -28,10 +28,10 @@ Best Senior Secondary School in Patna for SSP & SSSP Program"/>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Best Senior Secondary School in Patna for SSP & SSSP Program"/>
 <meta property="og:description" content="Enroll in SSP & SSSP at the Best Senior Secondary School in Patna for advanced learning, expert guidance, and holistic academic growth." />
-<meta property="og:url" content="https://www.literavalleyschool.in/senior "/>
-<meta property="og:site_name" content="literavalleyschool.in/sub-junior"/>
-<meta property="og:image" content="https://www.literavalleyschool.in/image/3.%20SSP/1.jpg " />
-<meta property="og:image:secure_url" content="https://www.literavalleyschool.in/image/3.%20SSP/2.jpg " />
+<meta property="og:url" content="{{ url('') }}/senior "/>
+<meta property="og:site_name" content="Sudarshan Central School"/>
+<meta property="og:image" content="{{ asset('facilities/campus-1.jpg') }}" />
+<meta property="og:image:secure_url" content="{{ asset('facilities/campus-1.jpg') }}" />
 <meta property="og:image:alt" content="Best Senior Secondary School in Patna" />
 <meta property="og:image:type" content="image/jpeg" />
 

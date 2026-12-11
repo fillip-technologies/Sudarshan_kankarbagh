@@ -60,7 +60,7 @@
                         <tr class="border-t border-gray-200">
                             <td class="px-4 py-3">7</td>
                             <td class="px-4 py-3">SCHOOL EMAIL ID*</td>
-                            <td class="px-4 py-3 text-green-700">info@literavalleyschool.in</td>
+                            <td class="px-4 py-3 text-green-700">principalscskankarbagh@gmail.com</td>
                         </tr>
                         <tr class="border-t border-gray-200">
                             <td class="px-4 py-3">8</td>
@@ -154,10 +154,7 @@
                             <td class="px-4 py-3">COPY OF VALID FIRE SAFETY CERTIFICATE ISSUED BY THE COMPETENT
                                 AUTHORITY*</td>
                             <td class="px-4 py-3">
-                                <a href="/image/docs/Website - CBSE Mandatory Disclosure/DOCUMENTS AND INFORMATION Section/LVS Fire Safety Certificate 2026.pdf" target="_blank"
-                                    class="underline text-green-700 hover:text-green-900">
-                                    View Now
-                                </a>
+                                <span class="text-gray-500">To be updated</span>
                             </td>
 
                         </tr>

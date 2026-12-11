@@ -18,6 +18,7 @@
         Manage Notices
     </a>
 
+    {{-- Hidden for now (2026-12-11): Events, Alumni Show. Pages still exist.
     <a href="{{ route('admin.event.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-calendar-day mr-3 text-[#0045B5]"></i>
         Manage Events
@@ -27,12 +28,14 @@
         <i class="fas fa-user-graduate mr-3 text-amber-500"></i>
         Manage Alumni Show
     </a>
+    --}}
 
     <a href="{{ route('admin.gallery.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-photo-video mr-3 text-purple-500"></i>
         Manage Gallery
     </a>
 
+    {{-- Hidden for now (2026-12-11): Result, Download Section, Transfer Certificate, Educators, Academic and Star Achievers. Pages still exist.
     <a href="{{ url('/result') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-poll-h mr-3 text-emerald-500"></i>
         Manage Result
@@ -62,19 +65,32 @@
         <i class="fas fa-star mr-3 text-yellow-500"></i>
         Manage Star Achiever
     </a>
+    --}}
+
+    <a href="{{ route('admin.career-openings.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
+        <i class="fas fa-user-tie mr-3 text-[#0045B5]"></i>
+        Manage Career Openings
+    </a>
 
     <div class="px-4 mb-4 mt-6">
         <p class="text-xs uppercase text-gray-500 font-medium tracking-wider">All Forms</p>
     </div>
 
+    {{-- Hidden for now (2026-12-11), page still exists:
     <a href="#" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-user-edit mr-3 text-fuchsia-500"></i>
         Alumni Request
     </a>
+    --}}
 
     <a href="{{ url('list/enquiry') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-clipboard-list mr-3 text-yellow-500"></i>
         Enquiry Forms
+    </a>
+
+    <a href="{{ route('admin.feedback.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
+        <i class="fas fa-comment-dots mr-3 text-[#0045B5]"></i>
+        Feedback
     </a>
 
     <a href="{{ url('career/list') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">

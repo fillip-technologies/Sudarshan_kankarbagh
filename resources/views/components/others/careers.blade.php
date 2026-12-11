@@ -1,318 +1,188 @@
-<!--<section class="bg-white text-[#0045B5]">-->
-<!--    <div class="max-w-6xl mx-auto px-4 py-12">-->
+{{--
+    Careers page (/careers). Content from the school's "9. Careers" text (2026-12-11):
+    documents to keep ready, application guidelines.
+    Job cards come from Admin > Manage Career Openings (career_openings table); none = a short "no openings" note.
+    Apply by email (main way), or online with the "Apply Online" form below, which posts to route('career.store')
+    and shows in Admin > Careers (/career/list).
+    Master Poppins font, blue #0045B5 / white / yellow.
+--}}
+@php
+    $email = 'principalscskankarbagh@gmail.com';
+    // Job cards: Admin > Manage Career Openings (only the ones marked "Show")
+    $posts = \App\Models\CareerOpening::shown()->get();
+    $documents = [
+        'PAN Card',
+        'Aadhaar Card (not mandatory)',
+        'Passport size photo',
+        'B.Ed. degree certificate',
+        'Post Graduate certificate (if any)',
+        'Graduation degree certificate',
+        '12th certificate',
+        '10th certificate',
+    ];
+    $guidelines = [
+        "Email your resume to <a href=\"mailto:$email\" class=\"font-semibold text-[#0045B5] hover:underline break-all\">$email</a>. Hard copies are also accepted during school working hours.",
+        'Make sure the email ID and mobile number you give are correct. They are the main ways we will contact you during the recruitment process.',
+        'Incomplete, incorrect or wrong information can lead to your application being rejected at any stage of the recruitment process, so please make sure everything is correct and accurate.',
+        'Once submitted, no changes can be made to the email.',
+        'Sending multiple emails is not acceptable.',
+        'If shortlisted, we will contact you by email within the first week, once all emails have been checked. The email will include a process snapshot explaining the complete procedure.',
+    ];
+    $applyFailed = $errors->any() && old('position') !== null;
+@endphp
 
+<section class="w-full bg-[#F5F8FD] py-12 md:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
 
-<!--        <h2 class="text-center text-3xl font-serif font-light mb-10 relative">-->
-<!--            <span class="px-4 relative z-10 bg-white">Join Our Team</span>-->
-<!--            <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>-->
-<!--        </h2>-->
-
-
-<!--        <div class="text-center max-w-3xl mx-auto mb-12">-->
-<!--            <p class="mb-4">-->
-<!--                We are always looking for passionate educators and staff to help shape the future of our students.-->
-<!--                Explore our current openings and become part of the Sudarshan Central School family.-->
-<!--            </p>-->
-<!--        </div>-->
-
-        <!-- Career Cards -->
-<!--        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">-->
-
-            <!-- Job 1 -->
-<!--            <div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">-->
-<!--                <div>-->
-<!--                    <h3 class="text-xl font-semibold mb-2">Primary School Teacher</h3>-->
-<!--                    <p class="text-gray-600 mb-4">-->
-<!--                        Inspire and educate young minds in a nurturing and professional environment.-->
-<!--                    </p>-->
-<!--                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">-->
-<!--                        <li>Experience: 2+ years</li>-->
-<!--                        <li>Qualification: B.Ed / Relevant Degree</li>-->
-<!--                         <li>Joining: Immediate</li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--                <button data-position="Primary School Teacher"-->
-<!--                    class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">-->
-<!--                    Apply Now-->
-<!--                </button>-->
-<!--            </div>-->
-
-            <!-- Job 2 -->
-            <!--<div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">-->
-            <!--    <div>-->
-            <!--        <h3 class="text-xl font-semibold mb-2">Administrative Officer</h3>-->
-            <!--        <p class="text-gray-600 mb-4">-->
-            <!--            Manage school operations and support smooth administration for faculty and students.-->
-            <!--        </p>-->
-            <!--        <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">-->
-            <!--            <li>Experience: 3+ years</li>-->
-            <!--            <li>Qualification: MBA / BBA / Relevant Degree</li>-->
-            <!--            <li>Location: Sudarshan Central School, Patna</li>-->
-            <!--        </ul>-->
-            <!--    </div>-->
-            <!--    <button data-position="Administrative Officer"-->
-            <!--        class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">-->
-            <!--        Apply Now-->
-            <!--    </button>-->
-            <!--</div>-->
-<!--            <div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">-->
-<!--                <div>-->
-<!--                    <h3 class="text-xl font-semibold mb-2">TGT Computer Science Teacher</h3>-->
-<!--                    <p class="text-gray-600 mb-4">-->
-<!--                        Immediate opening for a qualified and enthusiastic Computer Science teacher for Grades 6–8.-->
-<!--                    </p>-->
-            
-<!--                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">-->
-<!--                        <li>Teaching: Deliver lessons as per CBSE curriculum</li>-->
-<!--                        <li>Practical Labs: Conduct computer lab activities & guide projects</li>-->
-<!--                        <li>Qualification: B.Sc/M.Sc in CS or IT</li>-->
-<!--                        <li>Skills: Python/Java/C++, MS Office</li>-->
-<!--                        <li>Experience: Prior school teaching preferred</li>-->
-<!--                        <li>Joining: Immediate</li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-            
-<!--                <button data-position="TGT Computer Science Teacher"-->
-<!--                    class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">-->
-<!--                    Apply Now-->
-<!--                </button>-->
-<!--            </div>-->
-<!--        </div>-->
-
-
-<!--        <div class="mt-12 text-center">-->
-<!--            <p class="text-gray-600 mb-4">-->
-<!--                Can't find a position that fits? Send us your resume via email and we’ll keep it on file.-->
-<!--            </p>-->
-<!--        </div>-->
-
-
-<!--        <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-6">-->
-<!--            <button id="enquiryBtn" type="button"-->
-<!--                class="px-6 py-3 text-white bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5]  text-sm font-semibold transition">-->
-<!--                Enquiry Now-->
-<!--            </button>-->
-<!--            <a href="/contact"-->
-<!--                class="px-6 py-3 text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white  text-sm font-semibold transition">-->
-<!--                Contact Us-->
-<!--            </a>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</section>-->
-
-
-<section class="bg-white text-[#0045B5]">
-    <div class="max-w-6xl mx-auto px-4 py-12">
-
-        <h2 class="text-center text-3xl font-serif font-light mb-10 relative">
-            <span class="px-4 relative z-10 bg-white">Join Our Team</span>
-            <div class="absolute left-0 right-0 top-1/2 h-[1px] bg-gray-300 z-0"></div>
-        </h2>
-
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <p class="mb-4">
-               
-
-Sudarshan Central School invites applications from dynamic, passionate, and qualified educators for various teaching positions for the upcoming academic session.
-
-
+        {{-- Heading --}}
+        <div class="text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-500">Careers</p>
+            <h1 class="mt-2 text-3xl font-bold text-[#0045B5] md:text-4xl">Join Us</h1>
+            <span class="mx-auto mt-3 block h-1 w-16 rounded-full bg-yellow-400"></span>
+            <p class="mx-auto mt-4 max-w-2xl text-slate-600">
+                Applications are invited for various teaching positions in our school through email.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {{-- "Application submitted" message: shown by the site's pop-up (partials/enquiry.blade.php) --}}
 
-            <div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">
-                <div>
-                   
-                   
-                    <h3 class="text-xl font-semibold mb-2"> PRT – Primary Teacher</h3>
-                    <p class="text-gray-600 mb-4">
-                        Openings for: <strong>All Subjects</strong>
-                    </p>
-                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
-                        <li>Qualified and experienced teachers</li>
-                        <li>Excellent communication and classroom management skills</li>
-                        <li>Passion for teaching and learning</li>
-                        <li>Commitment to students academic and overall development
-</li>
-                    </ul>
-                    
-                </div>
-                <button data-position="PGT - Multiple Subjects"
-                    class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">
-                    Apply Now
-                </button>
+        {{-- Posts --}}
+        @if ($posts->isEmpty())
+            <div class="mx-auto mt-10 max-w-3xl rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200">
+                <i class="fas fa-briefcase text-2xl text-yellow-500"></i>
+                <p class="mt-3 font-semibold text-[#0045B5]">There are no openings right now.</p>
+                <p class="mt-1 text-sm text-slate-600">You can still send your resume to <a href="mailto:{{ $email }}" class="font-semibold text-[#0045B5] hover:underline break-all">{{ $email }}</a>.</p>
             </div>
-            
-            
-            <div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">
-                <div>
-                    <!--<span class="text-xs font-bold uppercase tracking-wider text-[#0045B5]">Senior Wing</span>-->
-                    <h3 class="text-xl font-semibold mb-2"> TGT – Trained Graduate Teacher</h3>
-                    <p class="text-gray-600 mb-4">
-                        Openings for: <strong>All Subjects</strong>
-                    </p>
-                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
-                        <li>Qualified and experienced teachers</li>
-                        <li>Excellent communication and classroom management skills</li>
-                        <li>Passion for teaching and learning</li>
-                        <li>Commitment to students academic and overall development
-</li>
+        @endif
+        <div class="mt-10 grid gap-6 md:grid-cols-2 {{ $posts->isEmpty() ? 'hidden' : '' }}">
+            @foreach ($posts as $job)
+                @php [$post, $full, $fa, $quals] = [$job->title, $job->subtitle, $job->icon, $job->points()]; @endphp
+                <div class="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-lg hover:ring-[#0045B5]">
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0045B5] text-lg text-yellow-400">
+                            <i class="fas {{ $fa }}"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-xl font-bold text-[#0045B5]">{{ $post }}</h2>
+                            @if ($full)<p class="text-sm text-slate-500">{{ $full }}</p>@endif
+                        </div>
+                    </div>
+                    @if ($quals)<p class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">Eligibility</p>@endif
+                    <ul class="mt-2 flex-1 space-y-2 text-slate-700">
+                        @foreach ($quals as $q)
+                            <li class="flex gap-2"><i class="fas fa-check mt-1 text-sm text-yellow-500"></i><span>{{ $q }}</span></li>
+                        @endforeach
                     </ul>
-                    
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="mailto:{{ $email }}?subject={{ rawurlencode('Application for ' . $post) }}"
+                            class="inline-flex items-center gap-2 rounded-lg bg-[#0045B5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-[#0045B5]">
+                            <i class="fas fa-envelope"></i> Apply by Email
+                        </a>
+                        <button type="button" data-position="{{ $post }}"
+                            class="applyBtn inline-flex items-center gap-2 rounded-lg border border-[#0045B5] px-5 py-2.5 text-sm font-semibold text-[#0045B5] transition hover:bg-[#0045B5] hover:text-white">
+                            <i class="fas fa-file-arrow-up"></i> Apply Online
+                        </button>
+                    </div>
                 </div>
-                <button data-position="PGT - Multiple Subjects"
-                    class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">
-                    Apply Now
-                </button>
-            </div>
-            
-            
-            <div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">
-                <div>
-                    <!--<span class="text-xs font-bold uppercase tracking-wider text-[#0045B5]">Senior Wing</span>-->
-                    <h3 class="text-xl font-semibold mb-2"> PGT – Post Graduate Teacher</h3>
-                    <p class="text-gray-600 mb-4">
-                        Openings for: <strong>All Subjects</strong>
-                    </p>
-                    <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">
-                        <li>Qualified and experienced teachers</li>
-                        <li>Excellent communication and classroom management skills</li>
-                        <li>Passion for teaching and learning</li>
-                        <li>Commitment to students academic and overall development
-</li>
-                    </ul>
-                    
-                </div>
-                <button data-position="PGT - Multiple Subjects"
-                    class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">
-                    Apply Now
-                </button>
-            </div>
-
-            <!--<div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">-->
-            <!--    <div>-->
-            <!--        <span class="text-xs font-bold uppercase tracking-wider text-[#0045B5]">Middle Wing</span>-->
-            <!--        <h3 class="text-xl font-semibold mb-2">TGT English Teacher</h3>-->
-            <!--        <p class="text-gray-600 mb-4">-->
-            <!--            Join us in developing strong linguistic and analytical skills in our middle school students.-->
-            <!--        </p>-->
-            <!--        <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">-->
-            <!--            <li>Qualification: Graduate/Post Graduate in English + B.Ed</li>-->
-            <!--            <li>Experience: Experience with CBSE curriculum preferred</li>-->
-            <!--            <li>Focus: Innovative teaching & student development</li>-->
-            <!--        </ul>-->
-            <!--    </div>-->
-            <!--    <button data-position="TGT English Teacher"-->
-            <!--        class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">-->
-            <!--        Apply Now-->
-            <!--    </button>-->
-            <!--</div>-->
-
-            <!--<div class="border rounded hover:shadow-lg transition p-6 flex flex-col justify-between">-->
-            <!--    <div>-->
-            <!--        <span class="text-xs font-bold uppercase tracking-wider text-[#0045B5]">Performing Arts</span>-->
-            <!--        <h3 class="text-xl font-semibold mb-2">Dance Teacher</h3>-->
-            <!--        <p class="text-gray-600 mb-4">-->
-            <!--            Inspire creativity and physical expression through various dance forms.-->
-            <!--        </p>-->
-            <!--        <ul class="list-disc list-inside text-gray-600 mb-4 space-y-1">-->
-            <!--            <li>Qualification: Degree/Diploma in Dance</li>-->
-            <!--            <li>Ability to choreograph school events and functions</li>-->
-            <!--            <li>Passion for nurturing talent in children</li>-->
-            <!--        </ul>-->
-            <!--    </div>-->
-            <!--    <button data-position="Dance Teacher"-->
-            <!--        class="applyBtn inline-block mt-2 bg-[#0045B5] text-white py-2 px-4 rounded hover:bg-yellow-400 hover:text-[#0045B5] transition font-semibold text-center">-->
-            <!--        Apply Now-->
-            <!--    </button>-->
-            <!--</div>-->
-
+            @endforeach
         </div>
 
-        <div class="mt-12 text-center">
-            <p class="text-gray-700 font-medium mb-2">
-                How to Apply:
-            </p>
-            <p class="text-gray-600 mb-4">
-                Send your updated resume and a recent photograph to: <br>
-                <a href="mailto:careers@literavalleyschool.in" class="font-semibold text-[#0045B5]">careers@literavalleyschool.in</a> or 
-                <a href="mailto:shompa.roy@literavalleyschool.in" class="font-semibold text-[#0045B5]">shompa.roy@literavalleyschool.in</a>
-            </p>
-            <p class="text-sm text-gray-500 italic">
-                Please mention the post applied for in the subject line.
-            </p>
+        {{-- Guidelines + documents --}}
+        <div class="mt-10 grid gap-6 lg:grid-cols-5">
+            <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8 lg:col-span-3">
+                <h2 class="flex items-center gap-3 text-xl font-bold text-[#0045B5]">
+                    <i class="fas fa-list-check text-yellow-500"></i> Guidelines
+                </h2>
+                <p class="mt-2 text-sm text-slate-500">Please read the guidelines below carefully.</p>
+                <ol class="mt-5 space-y-4">
+                    @foreach ($guidelines as $n => $g)
+                        <li class="flex gap-3 text-slate-700">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0045B5]/10 text-sm font-semibold text-[#0045B5]">{{ $n + 1 }}</span>
+                            <span>{!! $g !!}</span>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+
+            <div class="rounded-2xl bg-[#0045B5] p-6 text-white shadow-lg sm:p-8 lg:col-span-2">
+                <h2 class="flex items-center gap-3 text-xl font-bold">
+                    <i class="fas fa-folder-open text-yellow-400"></i> Documents
+                </h2>
+                <p class="mt-2 text-sm text-white/80">Keep these documents ready in case you are shortlisted.</p>
+                <ul class="mt-5 space-y-3">
+                    @foreach ($documents as $d)
+                        <li class="flex items-center gap-3"><i class="fas fa-file-lines text-yellow-400"></i><span>{{ $d }}</span></li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
 
-        <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-6">
-            <button id="enquiryBtn" type="button"
-                class="px-6 py-3 text-white bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5] text-sm font-semibold transition">
-                Enquiry Now
-            </button>
-            <a href="/contact"
-                class="px-6 py-3 text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white text-sm font-semibold transition">
-                Contact Us
-            </a>
+        {{-- Contact strip --}}
+        <div class="mt-10 rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 sm:p-8">
+            <p class="text-slate-600">Send your resume to</p>
+            <a href="mailto:{{ $email }}" class="mt-1 inline-block break-all text-lg font-bold text-[#0045B5] hover:underline">{{ $email }}</a>
+            <p class="mt-4 text-xl font-semibold text-yellow-500">Best wishes!</p>
+            <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <button type="button"
+                    class="js-open-enquiry rounded-lg bg-[#0045B5] px-6 py-3 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-[#0045B5]">
+                    Enquiry Now
+                </button>
+                <a href="{{ url('/contact') }}"
+                    class="rounded-lg border border-[#0045B5] px-6 py-3 text-sm font-semibold text-[#0045B5] transition hover:bg-[#0045B5] hover:text-white">
+                    Contact Us
+                </a>
+            </div>
         </div>
     </div>
 </section>
 
+{{-- Online application form (pop-up) --}}
+<div id="applyModal" class="fixed inset-0 z-50 {{ $applyFailed ? 'flex' : 'hidden' }} items-center justify-center bg-black/50 p-4">
+    <div class="relative max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+        <button id="closeApply" type="button" aria-label="Close" class="absolute right-4 top-3 text-2xl text-slate-500 hover:text-red-500">&times;</button>
 
-{{-- Career form --}}
-<div id="applyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-    <div class="bg-white w-full max-w-2xl mx-4 rounded-lg shadow-lg p-6 relative">
+        <h3 class="text-center text-2xl font-bold text-[#0045B5]">Apply for <span id="jobTitle">{{ old('position') }}</span></h3>
 
+        @if ($applyFailed)
+            <div class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $e)
+                        <li>{{ $e }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <button id="closeModal" class="absolute top-3 right-3 text-gray-600 hover:text-red-500 text-2xl">
-            &times;
-        </button>
-
-        <h3 class="text-2xl font-serif font-light mb-6 text-center">Apply for <span id="jobTitle"></span></h3>
-
-        <form action="{{ route('career.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form action="{{ route('career.store') }}" method="POST" enctype="multipart/form-data" class="mt-6 space-y-4">
             @csrf
-
-            <input type="hidden" id="positionInput" name="position" />
-
-
-            <div>
-                <label class="block text-sm font-semibold mb-2">Full Name</label>
-                <input type="text" name="name" required
-                    class="w-full border border-gray-300 rounded px-4 py-2 focus:ring-2 focus:ring-[#0045B5] focus:outline-none">
-            </div>
-
+            <input type="hidden" id="positionInput" name="position" value="{{ old('position') }}">
+            @php $in = 'w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-[#0045B5] focus:ring-4 focus:ring-[#0045B5]/15'; @endphp
 
             <div>
-                <label class="block text-sm font-semibold mb-2">Email</label>
-                <input type="email" name="email" required
-                    class="w-full border border-gray-300 rounded px-4 py-2 focus:ring-2 focus:ring-[#0045B5] focus:outline-none">
+                <label class="mb-1 block text-sm font-semibold text-slate-700">Full Name*</label>
+                <input type="text" name="name" value="{{ old('name') }}" required maxlength="255" class="{{ $in }}">
             </div>
-
-
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label class="mb-1 block text-sm font-semibold text-slate-700">Email*</label>
+                    <input type="email" name="email" value="{{ old('email') }}" required maxlength="255" class="{{ $in }}">
+                </div>
+                <div>
+                    <label class="mb-1 block text-sm font-semibold text-slate-700">Phone*</label>
+                    <input type="tel" name="phone" value="{{ old('phone') }}" required maxlength="15" inputmode="numeric" class="{{ $in }}">
+                </div>
+            </div>
             <div>
-                <label class="block text-sm font-semibold mb-2">Phone</label>
-                <input type="tel" name="phone" required
-                    class="w-full border border-gray-300 rounded px-4 py-2 focus:ring-2 focus:ring-[#0045B5] focus:outline-none">
+                <label class="mb-1 block text-sm font-semibold text-slate-700">Upload Resume (PDF/DOC)*</label>
+                <input type="file" name="resume" accept=".pdf,.doc,.docx" required class="{{ $in }}">
             </div>
-
-
             <div>
-                <label class="block text-sm font-semibold mb-2">Upload Resume (PDF/DOC)</label>
-                <input type="file" name="resume" accept=".pdf,.doc,.docx" required
-                    class="w-full border border-gray-300 rounded px-4 py-2">
+                <label class="mb-1 block text-sm font-semibold text-slate-700">Cover Letter</label>
+                <textarea name="cover" rows="4" class="{{ $in }}">{{ old('cover') }}</textarea>
             </div>
-
-
-            <div>
-                <label class="block text-sm font-semibold mb-2">Cover Letter</label>
-                <textarea name="cover" rows="4"
-                    class="w-full border border-gray-300 rounded px-4 py-2 focus:ring-2 focus:ring-[#0045B5] focus:outline-none"></textarea>
-            </div>
-
-
-            <div class="text-center pt-4">
+            <div class="pt-2 text-center">
                 <button type="submit"
-                    class="px-6 py-3 bg-[#0045B5] text-white font-semibold rounded hover:bg-yellow-400 hover:text-[#0045B5] transition">
+                    class="rounded-lg bg-[#0045B5] px-8 py-3 text-sm font-semibold text-white transition hover:bg-yellow-400 hover:text-[#0045B5]">
                     Submit Application
                 </button>
             </div>
@@ -320,25 +190,16 @@ Sudarshan Central School invites applications from dynamic, passionate, and qual
     </div>
 </div>
 
-
 <script>
-    const modal = document.getElementById("applyModal");
-    const jobTitle = document.getElementById("jobTitle");
-    const positionInput = document.getElementById("positionInput");
-    const closeModal = document.getElementById("closeModal");
-
-    document.querySelectorAll(".applyBtn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const position = btn.getAttribute("data-position");
-            jobTitle.textContent = position;
-            positionInput.value = position;
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        });
-    });
-
-    closeModal.addEventListener("click", () => {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-    });
+    (function () {
+        const modal = document.getElementById("applyModal");
+        const show = (on) => { modal.classList.toggle("hidden", !on); modal.classList.toggle("flex", on); };
+        document.querySelectorAll(".applyBtn").forEach(btn => btn.addEventListener("click", () => {
+            document.getElementById("jobTitle").textContent = btn.dataset.position;
+            document.getElementById("positionInput").value = btn.dataset.position;
+            show(true);
+        }));
+        document.getElementById("closeApply").addEventListener("click", () => show(false));
+        modal.addEventListener("click", (e) => { if (e.target === modal) show(false); });
+    })();
 </script>

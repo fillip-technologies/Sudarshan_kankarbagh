@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\EducatorsController;
 use App\Http\Controllers\Admin\ResultController;
 use App\Http\Controllers\Admin\StudentTransferController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -73,6 +74,10 @@ Route::view('smart-classes', 'pages.facilities.smart-classes')->name('smart-clas
 Route::view('notices', 'pages.notices.index')->name('notices');
 Route::view('notices/{id}', 'pages.notices.show')->whereNumber('id')->name('notices.show');
 
+// Feedback form (public) - admin list is in routes/admin.php
+Route::get('feedback', [FeedbackController::class, 'create'])->name('feedback');
+Route::post('feedback', [FeedbackController::class, 'store'])->name('feedback.store');
+
 Route::post('enquiry/store',[FormController::class, 'storeData'])->name('enquery.store');
 // Admin only (enquiry list + delete need the admin login)
 Route::get('list/enquiry',[FormController::class, 'listEnc'])->middleware('admin.auth');
@@ -91,7 +96,7 @@ Route::get('satisfied-parents', [HomeController::class, 'satisfiedParentsPage'])
 Route::get('careers', [HomeController::class, 'careersPage'])->name('careers');
 Route::post('career/store',[HomeController::class, 'careerstore'])->name('career.store');
 Route::get('star-achievers', [HomeController::class, 'starAchieversPage'])->name('star-achievers');
-Route::get('career/list',[HomeController::class,'get_carees']);
+Route::get('career/list',[HomeController::class,'get_carees'])->middleware('admin.auth'); // admin only: applicant details
 Route::get('pasch', [HomeController::class, 'paschPage'])->name('pasch');
 
 Route::get('iayp', [HomeController::class, 'iaypPage'])->name('iayp');

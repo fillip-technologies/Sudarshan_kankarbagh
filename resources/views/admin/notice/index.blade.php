@@ -26,6 +26,7 @@
                     <th class="px-4 py-2">Notice</th>
                     <th class="px-4 py-2">Link</th>
                     <th class="px-4 py-2">Shows in</th>
+                    <th class="px-4 py-2">Date</th>
                     <th class="px-4 py-2">Actions</th>
                 </tr>
             </thead>
@@ -52,6 +53,7 @@
                             <span class="rounded bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600">News ticker</span>
                         @endif
                     </td>
+                    <td class="px-4 py-2 whitespace-nowrap text-gray-500">{{ $notice->created_at ? \Illuminate\Support\Carbon::parse($notice->created_at)->format('d M Y') : '-' }}</td>
                     <td class="px-4 py-2 space-x-2">
                         <a href="{{ route('admin.notice.edit', $notice) }}" 
                            class="px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">Edit</a>
@@ -66,7 +68,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="text-center py-4 text-gray-500">No notices found</td>
+                    <td colspan="6" class="text-center py-4 text-gray-500">No notices found</td>
                 </tr>
                 @endforelse
             </tbody>

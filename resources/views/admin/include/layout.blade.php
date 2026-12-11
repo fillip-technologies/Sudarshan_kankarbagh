@@ -53,8 +53,9 @@
     <!-- Admin Panel Wrapper -->
     <div id="admin-panel" class="min-h-screen flex">
 
-        <!-- Sidebar -->
-        <div class="w-64 bg-white shadow-md h-screen fixed top-0 left-0 flex flex-col">
+        <!-- Sidebar: always shown from lg (1024px); below that it slides in from the ☰ button (2026-12-11) -->
+        <div id="sidebar-overlay" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
+        <div id="admin-sidebar" class="w-64 bg-white shadow-md h-screen fixed top-0 left-0 z-40 flex flex-col -translate-x-full transition-transform duration-200 lg:translate-x-0">
             <div class="p-5 border-b">
                 <div class="flex items-center">
                     <div class="bg-primary w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-xl">W</div>
@@ -84,9 +85,9 @@
         </div>
 
         <!-- Main Content -->
-        <div class="flex-1 flex flex-col ml-64">
+        <div class="flex-1 flex flex-col min-w-0 lg:ml-64">
             @include('admin.include.topnav')
-            <main class="flex-1 p-6 overflow-auto bg-gray-50">
+            <main class="flex-1 p-4 sm:p-6 overflow-auto bg-gray-50">
                 @include('admin.include.error')
                 @yield('content')
             </main>
@@ -95,13 +96,15 @@
 
     <!-- Scripts -->
     <script>
-        // Mobile sidebar toggle
-        document.getElementById('sidebar-toggle')?.addEventListener('click', function() {
-            const sidebar = document.querySelector('.w-64');
-            sidebar.classList.toggle('hidden');
-            sidebar.classList.toggle('absolute');
-            sidebar.classList.toggle('z-50');
-        });
+        // Phone/tablet sidebar: ☰ opens it, the dark overlay or Esc closes it
+        (function () {
+            const sidebar = document.getElementById('admin-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const show = (on) => { sidebar.classList.toggle('-translate-x-full', !on); overlay.classList.toggle('hidden', !on); };
+            document.getElementById('sidebar-toggle')?.addEventListener('click', () => show(sidebar.classList.contains('-translate-x-full')));
+            overlay.addEventListener('click', () => show(false));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+        })();
 
         // Active state for sidebar links: highlight the menu item of the page that is open
         // (e.g. /admin/notice/6/edit highlights "Manage Notices"). Works after Back/Forward too.

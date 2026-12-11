@@ -88,7 +88,7 @@
     @php
         $readyPages = array_merge(
             ['/', '/about-school', '/mission-vision', '/founder-message', '/manager-message', '/principal-message',
-             '/gallery-view', '/notices', '/contact'],
+             '/gallery-view', '/notices', '/contact', '/feedback', '/careers'],
             array_map(fn ($f) => '/' . $f['slug'], include resource_path('data/facilities.php'))
         );
     @endphp
@@ -166,7 +166,7 @@
         <div class="relative w-[min(92vw,calc(88vh*1.03),38rem)] overflow-hidden rounded-[2.9%] bg-white shadow-2xl shadow-black/50"
             style="aspect-ratio: 1210 / 1168;">
 
-            <img src="{{ asset('home/pop-upphoto.png') }}" alt="Admissions Open for Academic Session 2027-28"
+            <img src="{{ asset('home/pop-upphoto.jpg') }}" alt="Admissions Open for Academic Session 2027-28"
                 class="absolute max-w-none select-none"
                 style="width: 103.64%; left: -1.818%; top: -3.596%;" draggable="false">
 
@@ -193,27 +193,23 @@
 
             const adShown = sessionStorage.getItem("adShown");
 
+            // Closing the ad in any way (✕, outside click, Esc, "Enrol Now") ALWAYS opens the enquiry form (on request, 2026-12-11).
+            // The ad is not shown if the enquiry form is already open (it used to cover it and catch the form's ✕ click).
+            const enquiryOpen = () => enquiryModal && !enquiryModal.classList.contains("hidden");
+
             if (!adShown) {
                 setTimeout(() => {
+                    if (enquiryOpen()) return;               // visitor is already filling the form
                     adPopup.classList.remove("hidden"); adPopup.classList.add("flex");
+                    sessionStorage.setItem("adShown", "true");
                 }, 800);
-
-                sessionStorage.setItem("adShown", "true");
             }
 
-            // Open the enquiry form popup
-            function openEnquiry() {
-                if (enquiryModal) {
-                    enquiryModal.classList.remove("hidden");
-                    enquiryModal.classList.add("flex");
-                }
-            }
-
-            // Close the ad popup, then show the enquiry form popup
+            // Close the ad, then open the enquiry form (only if the ad was actually showing)
             function closeAdThenEnquiry() {
                 if (adPopup.classList.contains("hidden")) return;
                 adPopup.classList.add("hidden"); adPopup.classList.remove("flex");
-                openEnquiry();
+                if (window.openEnquiryForm) window.openEnquiryForm();
             }
 
             closeAd.addEventListener("click", closeAdThenEnquiry);
@@ -228,11 +224,6 @@
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") closeAdThenEnquiry();
             });
-
-            // (the old "Enquiry Now" button inside the ad is commented out, so it may not exist)
-            if (enquiryBtn) {
-                enquiryBtn.addEventListener("click", closeAdThenEnquiry);
-            }
         });
     </script>
 
@@ -265,38 +256,12 @@
         }
     </script>
 
-    <!-- Script for the enquiry form -->
+    <!-- "Enquiry Now" buttons (id="enquiryBtn" or class="js-open-enquiry") open the enquiry form.
+         Closing it (✕, outside click, Esc) is handled once, in partials/enquiry.blade.php. -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const btn = document.getElementById('enquiryBtn');
-            const modal = document.getElementById('enquiryModal');
-            const closeBtn = document.getElementById('closeModal');
-
-            if (!btn || !modal || !closeBtn) return;
-
-            btn.addEventListener('click', () => {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            });
-
-            closeBtn.addEventListener('click', () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            });
-
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }
-            });
+            document.querySelectorAll('#enquiryBtn, .js-open-enquiry').forEach(btn =>
+                btn.addEventListener('click', () => window.openEnquiryForm && window.openEnquiryForm()));
         });
     </script>
 

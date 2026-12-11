@@ -21,7 +21,7 @@ class NoticeController extends Controller
     public function index()
     {
         // echo "hi";
-        $notices = HNews::latest()->paginate(10);
+        $notices = HNews::orderByDesc('id')->paginate(10);   // same order as the site: newest added first
         return view('admin.notice.index', compact('notices'));
     }
 
@@ -35,9 +35,9 @@ class NoticeController extends Controller
         $request->validate($this->rules(), $this->messages());
 
         $data = $request->only(['notice', 'type']);
-        $data['link'] = $request->hasFile('attachment')
-            ? $this->saveFile($request->file('attachment'))
-            : ($request->input('link') ?: null);
+        $data['notice'] = HNews::fromPlain($request->input('notice'));   // plain text box -> safe HTML, line breaks kept
+        // Only an uploaded image/PDF; the "web link" field was removed from the admin forms (2026-12-11)
+        $data['link'] = $request->hasFile('attachment') ? $this->saveFile($request->file('attachment')) : null;
 
         HNews::create($data);
 
@@ -55,25 +55,19 @@ class NoticeController extends Controller
         $request->validate($this->rules(), $this->messages());
 
         $current = $notice->link;
-        $hasFile = $this->isUploadedFile($current);
 
         if ($request->hasFile('attachment')) {            // new file replaces whatever was there
             $this->deleteFile($current);
             $link = $this->saveFile($request->file('attachment'));
         } elseif ($request->boolean('remove_attachment')) { // "remove file" ticked
             $this->deleteFile($current);
-            $link = $request->input('link') ?: null;
-        } elseif ($request->filled('link')) {              // a web link typed in
-            if ($hasFile) {
-                $this->deleteFile($current);
-            }
-            $link = $request->input('link');
-        } else {                                           // nothing changed: keep the uploaded file
-            $link = $hasFile ? $current : null;
+            $link = null;
+        } else {                                           // nothing changed: keep what the notice has (file, or an older web link)
+            $link = $current;
         }
 
         $notice->update([
-            'notice' => $request->input('notice'),
+            'notice' => HNews::fromPlain($request->input('notice')),   // plain text box -> safe HTML, line breaks kept
             'type' => $request->input('type'),
             'link' => $link,
         ]);
@@ -95,7 +89,6 @@ class NoticeController extends Controller
     {
         return [
             'notice' => 'required|string',
-            'link' => 'nullable|string|max:500',
             'type' => 'required|in:h,v',
             'attachment' => 'nullable|file|mimes:jpg,jpeg,png,webp,gif,pdf|max:10240', // 10 MB
             'remove_attachment' => 'nullable|boolean',

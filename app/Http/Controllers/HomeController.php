@@ -37,8 +37,9 @@ class HomeController extends Controller
                 ];
             });
 
+        // Gallery Highlights shows the first 10 photos; entries can hold one photo each, so load enough of them
         $galleries = Gallery::orderBy('created_at', 'desc')
-            ->take(6)
+            ->take(20)
             ->get();
 
 
@@ -418,8 +419,8 @@ class HomeController extends Controller
             'name' => 'required|string',
             'email' => 'required|email',
             'phone' => 'required|string',
-            'resume' => 'required|file|mimes:pdf,doc,docx',
-            'cover' => 'required',
+            'resume' => 'required|file|mimes:pdf,doc,docx|max:5120',
+            'cover' => 'nullable|string|max:5000',   // optional on the form
 
         ]);
 
@@ -433,8 +434,7 @@ class HomeController extends Controller
             'email' => $request->email,
             'phone' => $request->phone,
             'resume' => $resumePath,
-            'cover' => $request->cover,
-            'cover' => $request->cover,
+            'cover' => $request->cover ?? '',
         ]);
 
         return redirect()->back()->with('success', 'Application submitted successfully!');

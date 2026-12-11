@@ -14,7 +14,7 @@
             <!-- Current Image -->
             <div>
                 <label class="block text-gray-700 font-medium mb-2">Current Image</label>
-                <img src="{{ $slider->slider_img }}" alt="Slider Image" class="w-full max-w-xs rounded-md border border-gray-300 mb-2">
+                <img src="{{ asset($slider->slider_img) }}" alt="Slider Image" class="w-full max-w-xs rounded-md border border-gray-300 mb-2">
             </div>
 
             <!-- Change Image -->

@@ -13,10 +13,7 @@
                 <img src="/image/Houses/1.jpg" alt="Holiday List Banner" class="w-full h-[20vh] object-contain" />
                 <img src="/image/Houses/2.jpg"alt="Holiday List Banner" class="w-full h-[20vh] object-contain" />
             </div>
-            <div class="flex items-center">
-                <img src="/image/LVS House dropouts.png" alt="Holiday List Banner"
-                    class="w-full h-[50vh] object-contain" />
-            </div>
+            
             <div class="flex flex-col space-y-5">
                 <img src="/image/Houses/3.jpg" alt="Holiday List Banner" class="w-full h-[20vh] object-contain" />
                 <img src="/image/Houses/4.jpg" alt="Holiday List Banner" class="w-full h-[20vh] object-contain" />

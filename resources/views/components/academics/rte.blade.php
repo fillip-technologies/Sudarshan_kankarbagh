@@ -34,7 +34,6 @@
         <!--        class="px-6 py-3 text-white bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5]  text-sm font-semibold transition">-->
         <!--        Enquiry Now-->
         <!--    </button>-->
-        <!--    <a href="https://quickschool.niitnguru.com/literavalleyschool/webApp/Admission/OnlineAdmission/GENERIC/OnlineRegistration.aspx?scid=1&scseid=13"-->
         <!--        class="px-6 py-3 text-[#0045B5] border border-[#0045B5] hover:bg-[#0045B5] hover:text-white  text-sm font-semibold transition">-->
         <!--        Online Registration-->
         <!--    </a>-->

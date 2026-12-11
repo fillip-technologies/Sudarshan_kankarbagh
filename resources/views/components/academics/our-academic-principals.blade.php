@@ -24,20 +24,10 @@
                 </p>
                 <p class="text-base leading-relaxed text-justify font-semibold">
                     The emergent student profile comprises three essential faculties : Life Skills, Knowledge and Core
-                    values:
+                    values.
                 </p>
 
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/Litera-valley-prospectus-1.jpg" alt="School Classes Graphic" class="w-full " />
-                </div>
-
-                <p class="text-base leading-relaxed text-justify font-semibold">
-                    Core values function as the foundation of leadership. Our students will role model these values:
-                </p>
-
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/Litera-valley-prospectus-2.jpg" alt="School Classes Graphic" class="w-full " />
-                </div>
+                
 
                 <p class="text-base leading-relaxed text-justify font-semibold">
                     So how is our Emergent Student Profile achieved? How do we ensure that the whole activity
@@ -57,47 +47,7 @@
                     explorations, math, multimedia skills and more!
                 </p>
             </div>
-
-            <!-- Page 8 -->
-            <div class="space-y-5">
-                <h3 class="text:xl md:text-2xl font-semibold leading-snug ">
-                    Knowledge, as defined at Sudarshan Central School, goes
-                    beyond the traditional boundaries of academic learning.
-                    Our students will gain knowledge in:
-                </h3>
-
-
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/Litera-valley-prospectus-3.png" alt="School Classes Graphic" class="w-full " />
-                </div>
-            </div>
-
-            <!-- Page 9 -->
-            <div class="space-y-5">
-                <h3 class="text:xl md:text-2xl font-semibold leading-snug ">
-                    Life Skills are critical to lead life powerfully. Our students
-                    will emerge out of school with the following Life skills:
-                </h3>
-
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/Litera-valley-prospectus-4.jpg" alt="School Classes Graphic" class="w-full " />
-                </div>
-            </div>
-
-            <!-- Page 10 -->
-            <div class="space-y-5">
-                <h3 class="text:xl md:text-2xl font-semibold leading-snug ">
-                    Litera Octave
-                </h3>
-                <p class="text-base leading-relaxed text-justify">
-                    It is possible. It has happened and is happening in Sudarshan Central Schools across the country, and
-                    there is growing evidence of schools everywhere having the same results when they implement
-                    the Litera Octave Curriculum.
-                </p>
-                <div class=" px-2 md:px-6 text-center">
-                    <img src="/image/Litera-valley-prospectus-5.jpg" alt="School Classes Graphic" class="w-full " />
-                </div>
-            </div>
+            {{-- Old school's prospectus pages (Knowledge, Life Skills, old curriculum) removed 2026-12-11 --}}
 
             <!-- CTA Buttons -->
             <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-6">

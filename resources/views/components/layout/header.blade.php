@@ -3,9 +3,9 @@
     All links/labels are the same ones used in the slide-out drawer (shared/menu) and the old header.
     Props:
       loginUrl : URL of the LOGIN button (each place keeps the URL it used before)
-      utility  : show the thin utility strip (homepage only, as before)
+      utility  : show Mandatory Public Disclosure + Career in the top bar (all pages since 2026-12-11)
 --}}
-@props(['loginUrl' => '#', 'utility' => false])
+@props(['loginUrl' => '#', 'utility' => true])
 
 @php
 
@@ -35,7 +35,7 @@
         // An entry with 'href' is a plain link; one with 'items' is a dropdown. '#' = page not made yet.
         // Removed from the navbar: Co-Curricular (Sports, Clubs & Societies, IAYP, PASCH, House System, Star Achievers)
         // and Download (BLISS, Literati, Campus Chronicles, Litera Times). Their pages still exist.
-        ['label' => 'Feedback', 'href' => '#'],
+        ['label' => 'Feedback', 'href' => '/feedback'],
         // Facilities list comes from resources/data/facilities.php
         ['label' => 'Facilities', 'items' => array_map(
             fn ($f) => [$f['title'], '/' . $f['slug']],
@@ -71,7 +71,7 @@
 {{-- Phones/tablets (below xl): sticky. -top-9 (36px = blue top bar height) lets the top bar scroll away while the white bar stays. Desktop unchanged. --}}
 <header class="sticky -top-9 z-50 w-full bg-white shadow-md xl:relative xl:top-auto">
 
-    {{-- Top bar: utility links (homepage only, same links as before) + social icons (all pages) --}}
+    {{-- Top bar: moving alert + utility links + social icons (all pages) --}}
     @if ($utility || count($social))
     <div class="bg-[#0045B5] text-white text-xs sm:text-sm {{ count($social) ? '' : 'hidden md:block' }}">
         <div class="w-full flex items-center gap-4 px-4 sm:px-6 xl:px-8 py-1.5">
@@ -166,7 +166,7 @@
         <div class="w-full flex items-stretch justify-between gap-4 px-4 sm:px-6 xl:px-8">
 
             {{-- Logo --}}
-            <a href="{{ url('/') }}" class="shrink-0 flex items-center py-2">
+            <a href="{{ url('/') }}" class="shrink-0 flex items-center py-2 ml-2 sm:ml-4 xl:ml-6">{{-- ml-*: logo moved a little right (2026-12-11) --}}
                 <img src="{{ asset('sudharsan-logo.png') }}" alt="Logo" class="h-16 sm:h-20 xl:h-[5.5rem] w-auto">
             </a>
 

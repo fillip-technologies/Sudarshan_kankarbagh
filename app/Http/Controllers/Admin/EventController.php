@@ -43,7 +43,7 @@ class EventController extends Controller
             $image->move(public_path('image/Home Page/'), $name);
 
             SchoolEvent::create([
-                'slider_img'  => url('image/Home Page/' . $name),
+                'slider_img'  => 'image/Home Page/' . basename(\App\Support\ImageOptimizer::shrink(public_path('image/Home Page/' . $name), 1920, 82, true)) /* shrunk; path without the site address (2026-12-11) */,
                 'title'       => $request->title,
                 'description' => $request->description,
                 'published_on'=> $request->published_on,
@@ -74,7 +74,7 @@ class EventController extends Controller
             $image = $request->file('slider_img');
             $name = time() . '_' . $image->getClientOriginalName();
             $image->move(public_path('image/Home Page/'), $name);
-            $slider->slider_img = url('image/Home Page/' . $name);
+            $slider->slider_img = 'image/Home Page/' . basename(\App\Support\ImageOptimizer::shrink(public_path('image/Home Page/' . $name), 1920, 82, true)) /* shrunk; path without the site address (2026-12-11) */;
         }
 
         $slider->title = $request->title;

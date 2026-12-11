@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\AchieverController;
+use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\Admin\CareerOpeningController;
 
 
 Route::get('/', function () {
@@ -21,12 +23,30 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::middleware(['admin.auth'])->group(function () {
 
+    // Dashboard: totals and latest entries from the Enquiry, Feedback and Career forms
     Route::get('/dashboard', function () {
-        return view('admin.dashboard');
+        $week = now()->subDays(7);
+        $count = fn ($model) => ['total' => $model::count(), 'week' => $model::where('created_at', '>=', $week)->count()];
+
+        return view('admin.dashboard', [
+            'stats' => [
+                'enquiries' => $count(\App\Models\Enenquirie::class),
+                'feedback'  => $count(\App\Models\Feedback::class),
+                'careers'   => $count(\App\Models\Career::class),
+            ],
+            'openJobs'   => \App\Models\CareerOpening::where('is_active', true)->count(),
+            'enquiries'  => \App\Models\Enenquirie::latest()->take(5)->get(),
+            'feedbacks'  => \App\Models\Feedback::latest()->take(5)->get(),
+            'careers'    => \App\Models\Career::latest()->take(5)->get(),
+            'ratings'    => \App\Models\Feedback::selectRaw('satisfaction, count(*) as n')->groupBy('satisfaction')->pluck('n', 'satisfaction'),
+        ]);
     })->name('dashboard');
     Route::get('/user/password', [LoginController::class, 'showChangeForm'])->name('password.change');
         // Handle change-password POST
     Route::post('/user/password', [LoginController::class, 'update'])->name('password.update');
+    Route::get('feedback', [FeedbackController::class, 'index'])->name('feedback.index');
+    Route::delete('feedback/{id}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
+    Route::resource('career-openings', CareerOpeningController::class)->except(['show']); // job cards on /careers
     Route::resource('slider', SliderController::class);
     Route::resource('notice', NoticeController::class);
     Route::resource('event', EventController::class);

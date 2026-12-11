@@ -11,7 +11,7 @@
     // Admin gallery photos (each gallery can hold several images)
     $photos = collect($galleries)->flatMap(fn ($g) => collect($g->image_path ?? [])
         ->filter(fn ($p) => $p && is_file(public_path($p)))
-        ->map(fn ($p) => ['src' => asset($p), 'caption' => $g->gallery_type ?: ($g->title ?? 'Gallery')]))
+        ->map(fn ($p) => ['src' => asset($p), 'caption' => $g->alt_text ?: ($g->gallery_type ?: 'Gallery')]))
         ->take(10)->values();
 
     // Fallback: the school's own photos

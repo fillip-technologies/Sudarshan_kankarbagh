@@ -44,18 +44,18 @@
         ['label' => 'News & Events', 'href' => '/notices'],
         ['label' => 'Image Gallery', 'href' => '/gallery-view'],
         ['label' => 'Admission', 'items' => [
-            ['Admission Overview', '/admission-overview'],
+            ['Admission Process', '/admission-overview'],
             ['Admission Enquiry', '#open-enquiry'],   // opens the enquiry pop-up form
-            ['Online Registration', '/online-registration'],   // page not made yet (shows "coming soon")
+            ['Online Registration', '/online-registration'],   // AdmissionController, saved to Admin > Admission Registrations
         ]],
     ];
 
-    // Social icons are kept, links removed for now ('#' = no link). Put the school's real URL in the first slot later.
     $social = [
-        ['#', 'fab fa-facebook-f', '#1877F2', 'Facebook'],
-        ['#', 'fab fa-instagram', '#E4405F', 'Instagram'],
-        ['#', 'fab fa-youtube', '#FF0000', 'YouTube'],
-        ['#', 'fab fa-linkedin-in', '#0A66C2', 'LinkedIn'],
+        ['https://www.facebook.com/share/1e5ExEnQFz/', 'fab fa-facebook-f', '#1877F2', 'Facebook'],
+        ['https://www.instagram.com/scskankarbagh20/', 'fab fa-instagram', '#E4405F', 'Instagram'],
+        ['https://youtube.com/@scskbagh?si=PyrBf_sWCz4iwly4', 'fab fa-youtube', '#FF0000', 'YouTube'],
+        ['https://www.linkedin.com/in/sudarshan-central-school-867800417?utm_source=share_via&utm_content=profile&utm_medium=member_android', 'fab fa-linkedin-in', '#0A66C2', 'LinkedIn'],
+        ['https://x.com/SCSKANKARBAGH20', 'fab fa-twitter', '#1DA1F2', 'Twitter'],
     ];
 
     $isActive = fn(string $path) => request()->is(ltrim($path, '/'));
@@ -145,7 +145,7 @@
                 @endif
             @endif
 
-            {{-- Social icons (empty for now, see $social above) --}}
+            {{-- Social icons --}}
             @if (count($social))
                 <div class="flex items-center gap-2">
                     @foreach ($social as [$href, $icon, $color, $name])

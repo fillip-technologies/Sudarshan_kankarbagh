@@ -41,16 +41,17 @@
     <x-home.notice-board :notices="$vnews" />
     <x-home.founder-message />
     <x-home.trustees />
+    <x-home.authority />
     {{-- Hidden for now (old "Learning Begins With Us" About section). Remove the comment marks to show it again. --}}
     <x-home.facilities />
     <x-home.insights />
     <x-home.mission-vision />
+    <x-home.awards />
     {{-- Hidden on request (2026-12-10): old numbers strip (18+ years, 3000+ students...) and "Our School Information" (another school's photo and campus figures). Remove the comment to show again. --}}
     {{-- <x-home.stat-section /> --}}
     {{-- <x-home.campus-information /> --}}
     {{-- Hidden on request (2026-12-10): famous quotes strip (Malcolm X, Aristotle...). Remove the comment to show again. --}}
     {{-- <x-home.quote /> --}}
-    <x-home.authority />
     {{-- Hidden on request (2026-12-10): "O'Quinn Schools" events slider (empty images), "Global Learning With Germany" and the partner logos strip (Goethe, Torrins...). Remove the comment to show again. --}}
     {{-- <x-home.highlights :schoolevent="$schoolevent" /> --}}
     {{-- Hidden on request (2026-12-10): alumni section "See Yourself Here" (empty). Remove the comment to show again. --}}

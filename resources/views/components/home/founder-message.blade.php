@@ -10,7 +10,7 @@
         <div class="relative mx-auto w-full max-w-xs sm:max-w-sm md:max-w-none">
             <span class="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-[#0045B5] sm:-bottom-5 sm:-right-5"></span>
             <span class="absolute -left-5 -top-5 h-24 w-24 rounded-full bg-[#0045B5]/10 sm:h-32 sm:w-32"></span>
-            <img src="{{ asset('home/founder-image.jpg') }}" alt="Acharya Shri Sudarshan Maharaj" loading="lazy"
+            <img src="{{ asset('home/founder-image.jpg') }}" alt="Acharya Shri Sudarshan Ji Maharaj" loading="lazy"
                 class="relative aspect-square w-full rounded-3xl object-cover object-top shadow-2xl shadow-[#0045B5]/20 ring-4 ring-white">
         </div>
 
@@ -20,7 +20,7 @@
 
             <p class="text-sm font-semibold uppercase tracking-[0.25em] text-[#0045B5]">Founder's Message</p>
             <h2 class="mt-3 border-l-4 border-[#0045B5] pl-4 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
-                Acharya Shri Sudarshan Maharaj
+                Acharya Shri Sudarshan Ji Maharaj
             </h2>
 
             <div class="mt-6 space-y-5 text-left text-base leading-relaxed text-slate-600 md:text-lg">
@@ -41,7 +41,7 @@
             <div class="mt-8 flex items-center gap-4">
                 <span class="h-0.5 w-14 rounded-full bg-[#0045B5]"></span>
                 <div>
-                    <p class="text-lg font-bold text-[#0045B5]">Acharya Shri Sudarshan Maharaj</p>
+                    <p class="text-lg font-bold text-[#0045B5]">Acharya Shri Sudarshan Ji Maharaj</p>
                     <p class="text-sm font-medium uppercase tracking-wider text-slate-500">Founder</p>
                 </div>
             </div>

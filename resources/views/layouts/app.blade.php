@@ -88,6 +88,7 @@
     @php
         $readyPages = array_merge(
             ['/', '/about-school', '/mission-vision', '/founder-message', '/manager-message', '/principal-message',
+             '/admission-overview', '/online-registration',
              '/gallery-view', '/notices', '/contact', '/feedback', '/careers'],
             array_map(fn ($f) => '/' . $f['slug'], include resource_path('data/facilities.php'))
         );

@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\AchieverController;
 use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\Admin\CareerOpeningController;
 
 
@@ -30,6 +31,7 @@ Route::middleware(['admin.auth'])->group(function () {
 
         return view('admin.dashboard', [
             'stats' => [
+                'admissions' => $count(\App\Models\AdmissionRegistration::class),
                 'enquiries' => $count(\App\Models\Enenquirie::class),
                 'feedback'  => $count(\App\Models\Feedback::class),
                 'careers'   => $count(\App\Models\Career::class),
@@ -46,6 +48,9 @@ Route::middleware(['admin.auth'])->group(function () {
     Route::post('/user/password', [LoginController::class, 'update'])->name('password.update');
     Route::get('feedback', [FeedbackController::class, 'index'])->name('feedback.index');
     Route::delete('feedback/{id}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
+    Route::get('admissions', [AdmissionController::class, 'index'])->name('admissions.index');
+    Route::patch('admissions/{registration}', [AdmissionController::class, 'update'])->name('admissions.update');
+    Route::delete('admissions/{registration}', [AdmissionController::class, 'destroy'])->name('admissions.destroy');
     Route::resource('career-openings', CareerOpeningController::class)->except(['show']); // job cards on /careers
     Route::resource('slider', SliderController::class);
     Route::resource('notice', NoticeController::class);

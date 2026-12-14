@@ -1,7 +1,7 @@
 {{--
     Site footer (all pages). Master font (Poppins from the layout), colours blue #0045B5 / white / yellow.
     Columns: logo + about | quick links | facilities | contact (address, phones, email).
-    Social icons: no links yet ('#'), same as the header: put the real URLs in $social later.
+    Social icons: school social profile URLs in $social.
 --}}
 @php
     $phones = ['+91 9204759402', '+91 9204759408'];
@@ -25,10 +25,11 @@
     );
 
     $social = [
-        ['#', 'fab fa-facebook-f', 'Facebook'],
-        ['#', 'fab fa-instagram', 'Instagram'],
-        ['#', 'fab fa-youtube', 'YouTube'],
-        ['#', 'fab fa-linkedin-in', 'LinkedIn'],
+        ['https://www.facebook.com/share/1e5ExEnQFz/', 'fab fa-facebook-f', 'Facebook'],
+        ['https://www.instagram.com/scskankarbagh20/', 'fab fa-instagram', 'Instagram'],
+        ['https://youtube.com/@scskbagh?si=PyrBf_sWCz4iwly4', 'fab fa-youtube', 'YouTube'],
+        ['https://www.linkedin.com/in/sudarshan-central-school-867800417?utm_source=share_via&utm_content=profile&utm_medium=member_android', 'fab fa-linkedin-in', 'LinkedIn'],
+        ['https://x.com/SCSKANKARBAGH20', 'fab fa-twitter', 'Twitter'],
     ];
 @endphp
 
@@ -54,7 +55,7 @@
             </p>
             <div class="mt-5 flex gap-2">
                 @foreach ($social as [$href, $icon, $label])
-                    <a href="{{ $href }}" @if ($href === '#') onclick="return false;" @endif aria-label="{{ $label }}"
+                    <a href="{{ $href }}" @if ($href !== '#') target="_blank" rel="noopener" @else onclick="return false;" @endif aria-label="{{ $label }}"
                         class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-yellow-400 hover:text-[#0045B5]">
                         <i class="{{ $icon }}"></i>
                     </a>

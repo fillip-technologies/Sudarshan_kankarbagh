@@ -19,15 +19,15 @@
             </figcaption>
         </figure>
 
-        {{-- Acharyashri Sudarshan --}}
+        {{-- Acharya Shri Sudarshan Ji Maharaj --}}
         <figure class="group flex flex-col items-center">
             <div
                 class="h-60 w-48 overflow-hidden rounded-[50%] ring-4 ring-white shadow-2xl shadow-black/30 transition-transform duration-500 group-hover:scale-105 md:h-72 md:w-56">
-                <img src="{{ asset('home/acharyaji.jpg') }}" alt="Acharyashri Sudarshan" loading="lazy"
+                <img src="{{ asset('home/acharyaji.jpg') }}" alt="Acharya Shri Sudarshan Ji Maharaj" loading="lazy"
                     class="h-full w-full object-cover object-[50%_18%]">
             </div>
             <figcaption class="mt-8">
-                <h3 class="text-xl font-semibold uppercase tracking-wide text-white md:text-2xl">Acharyashri Sudarshan</h3>
+                <h3 class="text-xl font-semibold uppercase tracking-wide text-white md:text-2xl">Acharya Shri Sudarshan Ji Maharaj</h3>
             </figcaption>
         </figure>
 

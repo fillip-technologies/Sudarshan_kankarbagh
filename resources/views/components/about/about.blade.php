@@ -157,11 +157,11 @@
 
         <figure class="mx-auto w-full max-w-sm">
             <div class="border-x-4 border-yellow-400 bg-[#0045B5] py-2">
-                <img src="{{ asset('home/acharyaji.jpg') }}" alt="Acharyashri Sudarshan"
+                <img src="{{ asset('home/acharyaji.jpg') }}" alt="Acharya Shri Sudarshan Ji Maharaj"
                     class="aspect-[4/5] w-full object-cover object-top">
             </div>
             <figcaption class="mt-3 text-center">
-                <p class="font-semibold text-[#0045B5]">Acharyashri Sudarshan</p>
+                <p class="font-semibold text-[#0045B5]">Acharya Shri Sudarshan Ji Maharaj</p>
                 <p class="text-sm text-slate-500">Our inspiration</p>
             </figcaption>
         </figure>

@@ -13,12 +13,12 @@ return [
     'founder' => [
         'slug' => 'founder-message',
         'label' => "Founder's Message",
-        'name' => 'Acharya Shri Sudarshan Maharaj',
+        'name' => 'Acharya Shri Sudarshan Ji Maharaj',
         'role' => 'Founder, Sudarshan Central School',
         'photo' => 'home/founder-image.jpg',
         'focus' => '50% 20%',
         'intro' => 'Sudarshan Central School, Kankarbagh, Patna, was established on 1st November 2002.',
-        'heading' => 'Acharya Shri Sudarshan Maharaj',
+        'heading' => 'Acharya Shri Sudarshan Ji Maharaj',
         'greeting' => null,
         'paragraphs' => [
             'Education is the foundation of a progressive and enlightened society. Established on 1st November 2002, Sudarshan Central School, Kankarbagh, Patna, was founded with a vision to provide quality education to every child, irrespective of academic abilities or background.',
@@ -26,7 +26,7 @@ return [
         ],
         'quote' => null,
         'closing' => null,
-        'signoff' => [null, 'Acharya Shri Sudarshan Maharaj', 'Founder'],
+        'signoff' => [null, 'Acharya Shri Sudarshan Ji Maharaj', 'Founder'],
     ],
 
     'manager' => [

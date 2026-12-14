@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\Admin\EducatorsController;
 use App\Http\Controllers\Admin\ResultController;
 use App\Http\Controllers\Admin\StudentTransferController;
@@ -42,7 +43,11 @@ Route::get('academic-achievers', [HomeController::class, 'academicAchieversPage'
 
 Route::get('rte', [HomeController::class, 'rtePage'])->name('rte');
 
-Route::get('admission-overview', [HomeController::class, 'admissionOverviewPage'])->name('admission-overview');
+// Admission: process page (school's content) + online registration form, saved in admission_registrations,
+// listed in Admin > Admission Registrations (routes/admin.php)
+Route::get('admission-overview', [AdmissionController::class, 'overview'])->name('admission-overview');
+Route::get('online-registration', [AdmissionController::class, 'create'])->name('online-registration');
+Route::post('online-registration', [AdmissionController::class, 'store'])->middleware('throttle:5,1')->name('online-registration.store');
 
 Route::get('our-campus', [HomeController::class, 'ourCampusPage'])->name('our-campus');
 

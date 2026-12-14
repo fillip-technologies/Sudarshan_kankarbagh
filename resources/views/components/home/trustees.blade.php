@@ -10,35 +10,36 @@
 --}}
 @php
     $trustees = [
-        ['name' => 'Dr. Coomar Arunodaya', 'role' => 'Managing Trustee', 'photo' => 'home/truste-1.jpg', 'focus' => '50% 12%'],
-        ['name' => 'Rajni Singh',          'role' => 'Managing Trustee', 'photo' => 'home/truste-2.jpg', 'focus' => '50% 25%'],
-        ['name' => 'Ashirwad Sudarshan',   'role' => 'Managing Trustee', 'photo' => 'home/truste-4.jpg', 'focus' => '50% 22%'],
-        ['name' => 'Ayushman Sudarshan',   'role' => 'Managing Trustee', 'photo' => 'home/truste-5.jpg', 'focus' => '50% 22%'],
+        ['name' => 'Sri Prem Chand Singh', 'role' => 'Managing Trustee', 'photo' => 'home/truste-3.jpg', 'focus' => '50% 20%'],
+        ['name' => 'Rajni Singh',          'role' => 'Trustee',          'photo' => 'home/truste-2.jpg', 'focus' => '50% 25%'],
+        ['name' => 'Ashirwad Sudarshan',   'role' => 'Trustee',          'photo' => 'home/truste-4.jpg', 'focus' => '50% 22%'],
+        ['name' => 'Ayushman Sudarshan',   'role' => 'Trustee',          'photo' => 'home/truste-5.jpg', 'focus' => '50% 22%'],
     ];
 
-    // Card on the left, in place of the old "Managing Trustees" text list (2026-12-10).
-    // Name and role not known yet: fill them in here and they show under the photo automatically.
-    $featured = ['name' => '', 'role' => 'Managing Trustee', 'photo' => 'home/truste-3.jpg', 'focus' => '50% 25%'];
+    // Card on the left under the Foundation intro.
+    $featured = ['name' => 'Dr. Coomar Arunodaya', 'role' => 'Trustee', 'photo' => 'home/truste-1.jpg', 'focus' => '50% 12%'];
 @endphp
 
 <section id="trustees" class="w-full border-b border-white/10 bg-[#0045B5] py-12 sm:py-14 md:py-16">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-12">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-x-6 gap-y-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12">
 
-        {{-- LEFT: content --}}
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-yellow-300">Managed by</p>
-            <h2 class="mt-3 border-l-4 border-yellow-400 pl-4 text-3xl font-bold leading-tight text-white md:text-4xl">
-                Acharya Sudarshan Foundation
-            </h2>
-            <p class="mt-6 text-base leading-relaxed text-white/85">
-                Sudarshan Central School is run and managed by
-                <span class="font-semibold text-white">Acharya Sudarshan Foundation</span>, a trust committed to
-                supporting the school’s educational objectives and the development of its students.
-            </p>
+        {{-- LEFT: content (display:contents on mobile/tablet so Managing Trustee appears #1 right after intro) --}}
+        <div class="contents lg:block">
+            <div class="order-1 border-b border-white/20 pb-8 sm:col-span-2 lg:order-none lg:col-span-1 lg:border-b-0 lg:pb-0">
+                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-yellow-300">Managed by</p>
+                <h2 class="mt-3 border-l-4 border-yellow-400 pl-4 text-3xl font-bold leading-tight text-white md:text-4xl">
+                    Acharya Sudarshan Foundation
+                </h2>
+                <p class="mt-6 text-base leading-relaxed text-white/85">
+                    Sudarshan Central School is run and managed by
+                    <span class="font-semibold text-white">Acharya Sudarshan Foundation</span>, a trust committed to
+                    supporting the school’s educational objectives and the development of its students.
+                </p>
+            </div>
 
-            {{-- Photo card (truste-3), same frame as the cards on the right. Replaced the "Managing Trustees" name list. --}}
-            <div class="mt-8 border-t border-white/20 pt-8">
-                <figure class="group mx-auto max-w-sm lg:mx-0 lg:max-w-[20rem]">
+            {{-- Featured card on desktop left column; appears after Managing Trustee on mobile/tablet --}}
+            <div class="order-3 lg:order-none lg:mt-8 lg:border-t lg:border-white/20 lg:pt-8">
+                <figure class="group w-full lg:max-w-[20rem]">
                     <div class="relative bg-white py-2 shadow-lg shadow-black/20 transition duration-300 group-hover:shadow-xl group-hover:shadow-black/30">
                         <span class="absolute inset-y-0 left-0 z-10 w-1.5 bg-yellow-400"></span>
                         <span class="absolute inset-y-0 right-0 z-10 w-1.5 bg-yellow-400"></span>
@@ -58,11 +59,12 @@
             </div>
         </div>
 
-        {{-- RIGHT: 2 x 2 photo cards --}}
-        <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
+        {{-- RIGHT: 2 x 2 photo cards on desktop; Managing Trustee (#1) renders first on mobile/tablet --}}
+        @php $mobileOrders = ['order-2 sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-sm lg:order-none lg:col-span-1 lg:max-w-none', 'order-4 lg:order-none', 'order-5 lg:order-none', 'order-6 lg:order-none']; @endphp
+        <div class="contents lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-8">
             @foreach ($trustees as $t)
-                <figure class="group">
-                    {{-- frame: blue bands top/bottom, yellow strips left/right --}}
+                <figure class="group {{ $mobileOrders[$loop->index] ?? '' }}">
+                    {{-- frame: white bands top/bottom, yellow strips left/right --}}
                     <div class="relative bg-white py-2 shadow-lg shadow-black/20 transition duration-300 group-hover:shadow-xl group-hover:shadow-black/30">
                         <span class="absolute inset-y-0 left-0 z-10 w-1.5 bg-yellow-400"></span>
                         <span class="absolute inset-y-0 right-0 z-10 w-1.5 bg-yellow-400"></span>

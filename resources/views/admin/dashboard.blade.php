@@ -10,6 +10,7 @@
 @section('content')
 @php
     $cards = [
+        ['Admission Registrations', $stats['admissions'], 'fa-user-graduate', route('admin.admissions.index')],
         ['Enquiries', $stats['enquiries'], 'fa-clipboard-list', url('list/enquiry')],
         ['Feedback', $stats['feedback'], 'fa-comment-dots', route('admin.feedback.index')],
         ['Job Applications', $stats['careers'], 'fa-file-signature', url('career/list')],
@@ -33,7 +34,7 @@
     </div>
 
     {{-- Totals --}}
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
         @foreach ($cards as [$label, $s, $fa, $href])
             <a href="{{ $href }}" class="block rounded-xl border-l-4 border-[#0045B5] bg-white p-6 shadow transition hover:-translate-y-0.5 hover:shadow-lg">
                 <div class="flex items-start justify-between">

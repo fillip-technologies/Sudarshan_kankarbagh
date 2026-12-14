@@ -83,6 +83,11 @@
     </a>
     --}}
 
+    <a href="{{ route('admin.admissions.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
+        <i class="fas fa-user-graduate mr-3 text-[#0045B5]"></i>
+        Admission Registrations
+    </a>
+
     <a href="{{ url('list/enquiry') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-clipboard-list mr-3 text-yellow-500"></i>
         Enquiry Forms

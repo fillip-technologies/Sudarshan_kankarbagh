@@ -29,6 +29,27 @@ return [
         'signoff' => [null, 'Acharya Shri Sudarshan Ji Maharaj', 'Founder'],
     ],
 
+    'managing-trustee' => [
+        'slug' => 'managing-trustee-message',
+        'label' => "Managing Trustee's Message",
+        'name' => 'Sri Prem Chand Singh',
+        'role' => 'Managing Trustee, Acharya Sudarshan Foundation',
+        'photo' => 'home/truste-3.jpg',
+        'focus' => '50% 20%',
+        'intro' => 'Sudarshan Central School is run and managed by Acharya Sudarshan Foundation, a trust committed to supporting the school’s educational objectives and the development of its students.',
+        'heading' => 'A Vision Beyond Classrooms',
+        'greeting' => null,
+        'paragraphs' => [
+            'We believe that a school is not merely a place where children learn lessons—it is a place where they discover who they are and what they can become.',
+            'At Sudarshan Central School, our vision is to create an environment where every child is given the freedom to learn, the values to live by, and the confidence to move forward. We want education to reach beyond books and examinations—to shape character, build discipline, nurture empathy and awaken a sense of responsibility towards society.',
+            'We believe that every child has a unique potential, and our responsibility is to provide the right environment, guidance and opportunities for that potential to flourish. We strive to create a culture where children learn to respect differences, value relationships, embrace challenges and grow with confidence.',
+            'Our endeavor is to ensure that a child leaves our school with more than academic knowledge, with curiosity to learn, courage to dream, discipline to achieve and compassion to care. Because the success of education is not measured only by what a child achieves, but also by the person they become along the way.',
+        ],
+        'quote' => 'For us, true education is when a child grows not only into a successful individual, but into a good human being with a strong mind, a kind heart and the courage to make a difference.',
+        'closing' => 'This is the legacy we wish to build—one child, one value and one brighter future at a time.',
+        'signoff' => ['Warm Regards,', 'Sri Prem Chand Singh', 'Managing Trustee, Acharya Sudarshan Foundation'],
+    ],
+
     'manager' => [
         'slug' => 'manager-message',
         'label' => "From the Manager's Desk",

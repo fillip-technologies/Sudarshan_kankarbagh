@@ -9,6 +9,7 @@
 --}}
 @php
     $facilities = include resource_path('data/facilities.php');
+    $overrides = \App\Models\FacilityHomeImage::all()->keyBy('slug');
     $photo = fn ($p) => $p && file_exists(public_path($p)) ? asset($p) : null;
 @endphp
 
@@ -48,7 +49,12 @@
                 class="facilities-track flex overflow-x-auto py-4 cursor-grab active:cursor-grabbing select-none focus:outline-none">
                 @foreach ([false, true] as $copy)
                     @foreach ($facilities as $f)
-                        @php $img = $photo($f['home']); @endphp
+                        @php
+                            $override = $overrides->get($f['slug']);
+                            $customImg = $override ? $photo($override->home_image) : null;
+                            $img = $customImg ?? $photo($f['home']);
+                            $pos = $customImg ? ($override->home_pos ?: null) : ($f['home_pos'] ?? null);
+                        @endphp
                         <div data-facility-card class="shrink-0 pr-5" @if ($copy) aria-hidden="true" @endif>
                             <a href="{{ url($f['slug']) }}" draggable="false" @if ($copy) tabindex="-1" @endif
                                 class="group relative block aspect-[3/4] w-[240px] overflow-hidden rounded-2xl bg-[#0045B5] shadow-lg shadow-[#0045B5]/15 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#0045B5]/30 sm:w-[270px] lg:w-[290px]">
@@ -56,7 +62,7 @@
                                 {{-- photo (or blue icon placeholder until the photo is added) --}}
                                 @if ($img)
                                     <img src="{{ $img }}" alt="{{ $copy ? '' : $f['title'] . ' at Sudarshan Central School' }}" loading="lazy" draggable="false"
-                                        @if (!empty($f['home_pos'])) style="object-position: {{ $f['home_pos'] }}" @endif
+                                        @if ($pos) style="object-position: {{ $pos }}" @endif
                                         class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
                                 @else
                                     <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0045B5] to-[#002a70]">

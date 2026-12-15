@@ -35,6 +35,16 @@
         Manage Gallery
     </a>
 
+    <a href="{{ route('admin.media-coverage.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
+        <i class="fas fa-newspaper mr-3 text-amber-500"></i>
+        Manage Media Coverage
+    </a>
+
+    <a href="{{ route('admin.facilities-images.index') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
+        <i class="fas fa-building mr-3 text-teal-500"></i>
+        Facilities Home Images
+    </a>
+
     {{-- Hidden for now (2026-12-11): Result, Download Section, Transfer Certificate, Educators, Academic and Star Achievers. Pages still exist.
     <a href="{{ url('/result') }}" class="sidebar-link flex items-center px-6 py-3 text-dark hover:bg-[#0045B5]/10 transition">
         <i class="fas fa-poll-h mr-3 text-emerald-500"></i>

@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\AchieverController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\Admin\CareerOpeningController;
+use App\Http\Controllers\Admin\FacilityImageController;
+use App\Http\Controllers\Admin\MediaCoverageController;
 
 
 Route::get('/', function () {
@@ -60,6 +62,10 @@ Route::middleware(['admin.auth'])->group(function () {
         ->name('gallery.image.delete');
     // Resource routes for CRUD    
     Route::resource('gallery', GalleryController::class);
+    Route::resource('media-coverage', MediaCoverageController::class)->except(['show']);
+    Route::get('facilities-images', [FacilityImageController::class, 'index'])->name('facilities-images.index');
+    Route::post('facilities-images/{slug}', [FacilityImageController::class, 'update'])->name('facilities-images.update');
+    Route::delete('facilities-images/{slug}', [FacilityImageController::class, 'destroy'])->name('facilities-images.destroy');
     // Route::resource('get-publication', PublicationController::class);
     Route::resource('get-publication', PublicationController::class)
         ->parameters(['get-publication' => 'publication'])

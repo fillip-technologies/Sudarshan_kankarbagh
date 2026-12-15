@@ -69,11 +69,10 @@
 
 
 
-    {{-- WhatsApp icon: number removed for now (it was a placeholder). To make it work, set
-         href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" and remove onclick. --}}
-    <div id="whatsappBtn" class="fixed bottom-6 left-6 z-50 hidden">
-        <a href="#" onclick="return false;" aria-label="WhatsApp"
-            class="text-green-600 text-4xl hover:text-6xl transition-all duration-300 ease-in-out">
+    {{-- WhatsApp icon: connected to the school's primary mobile number (+91 9204759402). --}}
+    <div id="whatsappBtn" class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/919204759402" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+            class="inline-block text-green-600 text-5xl hover:scale-110 drop-shadow-md transition-all duration-300 ease-in-out">
             <i class="fab fa-whatsapp"></i>
         </a>
     </div>
@@ -87,9 +86,10 @@
     --}}
     @php
         $readyPages = array_merge(
-            ['/', '/about-school', '/mission-vision', '/founder-message', '/manager-message', '/principal-message',
+            ['/', '/about-school', '/mission-vision', '/founder-message', '/managing-trustee-message', '/manager-message', '/principal-message',
              '/admission-overview', '/online-registration',
-             '/gallery-view', '/notices', '/contact', '/feedback', '/careers'],
+             '/gallery-view', '/media-coverage', '/notices', '/contact', '/feedback', '/careers'],
+            array_map(fn ($slug) => '/' . $slug, array_keys(include resource_path('data/academics.php'))),   // Academics pages
             array_map(fn ($f) => '/' . $f['slug'], include resource_path('data/facilities.php'))
         );
     @endphp
@@ -153,33 +153,19 @@
         })();
     </script>
 
-    <div id="scrollToTop" class="fixed bottom-6 right-6 z-50 hidden">
-        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-            class="bg-[#0045B5] hover:bg-yellow-400 hover:text-[#0045B5] text-white text-base md:text-lg sm:px-4 sm:py-2  px-3 py-1.5 rounded-full shadow-lg transition duration-300">
-            <i class="fas fa-arrow-up"></i>
-        </button>
-    </div>
 
-
-
-    <!-- Admission poster popup. Shown once per session; closing it (or "Enrol Now") opens the enquiry form. -->
+    <!-- Admission poster popup. Shown once per session; closing it (or clicking it) opens the enquiry form. -->
     <div id="adPopup" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/60 p-3 backdrop-blur-sm">
-        <div class="relative w-[min(92vw,calc(88vh*1.03),38rem)] overflow-hidden rounded-[2.9%] bg-white shadow-2xl shadow-black/50"
-            style="aspect-ratio: 1210 / 1168;">
-
-            <img src="{{ asset('home/pop-upphoto.jpg') }}" alt="Admissions Open for Academic Session 2027-28"
-                class="absolute max-w-none select-none"
-                style="width: 103.64%; left: -1.818%; top: -3.596%;" draggable="false">
-
-            <!-- Clickable close mark (sits over the X drawn on the poster) -->
+        <div class="relative w-[min(92vw,86vh,36rem)] overflow-hidden rounded-2xl bg-white shadow-2xl shadow-black/50">
             <button id="closeAd" type="button" aria-label="Close"
-                class="absolute rounded-full outline-none transition hover:bg-black/10 focus-visible:ring-4 focus-visible:ring-[#0045B5]/60"
-                style="left: 92.6%; top: 2.2%; width: 5.4%; aspect-ratio: 1 / 1;"></button>
+                class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#0045B5] shadow-lg ring-1 ring-black/10 transition hover:bg-yellow-400 focus-visible:ring-4 focus-visible:ring-yellow-400">
+                <i class="fas fa-xmark text-base"></i>
+            </button>
 
-            <!-- Clickable "Enrol Now" (sits over the button drawn on the poster) -->
-            <button id="adEnrol" type="button" aria-label="Enrol Now"
-                class="absolute rounded-full outline-none transition hover:bg-white/15 focus-visible:ring-4 focus-visible:ring-white/80"
-                style="left: 31%; top: 86%; width: 38%; height: 9.4%;"></button>
+            <button id="adEnrol" type="button" aria-label="Admissions Open - Enrol Now" class="block w-full focus:outline-none">
+                <img src="{{ asset('home/new-pop-up.jpeg') }}" alt="Sudarshan Central School - Admissions Open Session 2027-28"
+                    class="block h-auto w-full select-none" draggable="false">
+            </button>
         </div>
     </div>
 
@@ -225,23 +211,6 @@
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") closeAdThenEnquiry();
             });
-        });
-    </script>
-
-
-    <!-- Script to Show/Hide on Scroll -->
-    <script>
-        const scrollToTopBtn = document.getElementById("scrollToTop");
-        const whatsappBtn = document.getElementById("whatsappBtn");
-
-        window.addEventListener("scroll", () => {
-            if (window.scrollY > 200) {
-                scrollToTopBtn.classList.remove("hidden");
-                whatsappBtn.classList.remove("hidden");
-            } else {
-                scrollToTopBtn.classList.add("hidden");
-                whatsappBtn.classList.add("hidden");
-            }
         });
     </script>
 

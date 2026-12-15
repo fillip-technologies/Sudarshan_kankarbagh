@@ -14,6 +14,7 @@
             ['About School', '/about-school'],
             ['Mission & Vision', '/mission-vision'],
             ['Founder\'s Message', '/founder-message'],
+            ['Managing Trustee\'s Message', '/managing-trustee-message'],
             ['Manager\'s Message', '/manager-message'],
             // ['Meet the Director', '/director-message'],  (hidden 2026-12-10)
             ['Meet the Principal', '/principal-message'],
@@ -24,12 +25,10 @@
         // Old items (PPSP, PSP & MSP, SSP & SSSP, Academic Principles, Examination, Annual Calendar,
         // Transfer Certificate, Alumni Registration, Student Leadership, Academic Achievers, RTE) removed from the menu; their pages still exist.
         ['label' => 'Academics', 'items' => [
-            ['Activity Calendar', '#'],
-            ['Education Policy', '#'],
-            ['Educational Excursions', '#'],
-            ['Fee Structure', '#'],
-            ['Image Gallery', '/gallery-view'],
-            ['Transport Facilities', '/transportation'],
+            ['Activity Calendar', '/activity-calendar'],
+            ['Education Policy', '/education-policy'],
+            ['Educational Excursions', '/educational-excursions'],
+            ['Fee Structure', '/fee-structure'],
         ]],
         // Navbar order (2026-12-10): Home, About Us, Academics, Feedback, Facilities, News & Events, Image Gallery, Admission, Contact Us.
         // An entry with 'href' is a plain link; one with 'items' is a dropdown. '#' = page not made yet.
@@ -41,7 +40,10 @@
             fn ($f) => [$f['title'], '/' . $f['slug']],
             include resource_path('data/facilities.php')
         )],
-        ['label' => 'News & Events', 'href' => '/notices'],
+        ['label' => 'News & Events', 'items' => [
+            ['Notices', '/notices'],
+            ['Media Coverage', '/media-coverage'],
+        ]],
         ['label' => 'Image Gallery', 'href' => '/gallery-view'],
         ['label' => 'Admission', 'items' => [
             ['Admission Process', '/admission-overview'],

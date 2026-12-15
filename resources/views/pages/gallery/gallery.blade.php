@@ -51,9 +51,20 @@
     <section class="w-full bg-[#F5F8FD] py-12 md:py-16"
         x-data="{
             cat: 'All',
+            page: 1,
+            perPage: 12,
             photos: @js($all),
             open: false, i: 0,
             get list() { return this.cat === 'All' ? this.photos : this.photos.filter(p => p.cat === this.cat) },
+            get totalPages() { return Math.max(1, Math.ceil(this.list.length / this.perPage)) },
+            get paged() { const start = (this.page - 1) * this.perPage; return this.list.slice(start, start + this.perPage) },
+            setCat(name) { this.cat = name; this.page = 1 },
+            go(p) {
+                if (p < 1 || p > this.totalPages) return;
+                this.page = p;
+                this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            },
+            showPaged(n) { this.show((this.page - 1) * this.perPage + n) },
             show(n) { this.i = n; this.open = true; document.body.style.overflow = 'hidden' },
             close() { this.open = false; document.body.style.overflow = '' },
             next() { this.i = (this.i + 1) % this.list.length },
@@ -79,7 +90,7 @@
                 {{-- Category filter --}}
                 <div class="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
                     @foreach (collect(['All' => $all->count()])->merge($groups->map->count()) as $name => $count)
-                        <button type="button" @click="cat = @js($name)"
+                        <button type="button" @click="setCat(@js($name))"
                             :class="cat === @js($name) ? 'bg-[#0045B5] text-white border-[#0045B5] shadow-md' : 'bg-white text-[#0045B5] border-slate-200 hover:border-[#0045B5]'"
                             class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition">
                             {{ $name }}
@@ -91,8 +102,8 @@
 
                 {{-- Photos --}}
                 <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-                    <template x-for="(p, n) in list" :key="p.src">
-                        <button type="button" @click="show(n)"
+                    <template x-for="(p, n) in paged" :key="((page - 1) * perPage + n) + '-' + p.src">
+                        <button type="button" @click="showPaged(n)"
                             class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 text-left shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400">
                             <img :src="p.src" :alt="p.caption" loading="lazy" :style="'object-position:' + p.pos"
                                 class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110">
@@ -108,6 +119,31 @@
                             </span>
                         </button>
                     </template>
+                </div>
+
+                {{-- Pagination --}}
+                <div x-show="totalPages > 1" x-cloak class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 sm:flex-row">
+                    <p class="text-sm text-slate-600">
+                        Showing <span class="font-semibold text-[#0045B5]" x-text="((page - 1) * perPage) + 1"></span>–<span class="font-semibold text-[#0045B5]" x-text="Math.min(page * perPage, list.length)"></span>
+                        of <span class="font-semibold text-[#0045B5]" x-text="list.length"></span> photos
+                    </p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" @click="go(page - 1)" :disabled="page <= 1"
+                            :class="page <= 1 ? 'cursor-not-allowed opacity-40' : 'hover:border-[#0045B5] hover:bg-[#0045B5] hover:text-white'"
+                            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-[#0045B5] transition">
+                            <i class="fas fa-chevron-left text-xs"></i> Prev
+                        </button>
+                        <template x-for="n in totalPages" :key="n">
+                            <button type="button" @click="go(n)" x-text="n"
+                                :class="page === n ? 'border-[#0045B5] bg-[#0045B5] text-white shadow-sm' : 'border-slate-200 bg-white text-[#0045B5] hover:border-[#0045B5]'"
+                                class="h-9 min-w-[2.25rem] rounded-lg border px-2.5 text-sm font-semibold transition"></button>
+                        </template>
+                        <button type="button" @click="go(page + 1)" :disabled="page >= totalPages"
+                            :class="page >= totalPages ? 'cursor-not-allowed opacity-40' : 'hover:border-[#0045B5] hover:bg-[#0045B5] hover:text-white'"
+                            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-[#0045B5] transition">
+                            Next <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
                 </div>
             @endif
         </div>

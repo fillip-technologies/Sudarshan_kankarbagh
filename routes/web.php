@@ -12,12 +12,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'homePage'])->name('home');
 Route::get('contact', [HomeController::class, 'contactPage'])->name('contact');
 Route::get('gallery-view', [HomeController::class, 'galleryPage'])->name('gallery-view');;
+Route::get('media-coverage', [HomeController::class, 'mediaCoveragePage'])->name('media-coverage');
 Route::post('download_Result',[HomeController::class, 'download_Result'])->name('result.view');
 Route::get('about-school', [HomeController::class, 'aboutPage'])->name('about-school');
 Route::get('mission-vision', [HomeController::class, 'missionandvisionPage'])->name('mission-vision');
 Route::get('director-message', [HomeController::class, 'directorPage'])->name('director-message');
 Route::get('principal-message', [HomeController::class, 'principalPage'])->name('principal-message');
 Route::view('founder-message', 'pages.about.founder')->name('founder-message'); // view only, content: resources/data/leaders.php
+Route::view('managing-trustee-message', 'pages.about.managing-trustee')->name('managing-trustee-message'); // view only, content: resources/data/leaders.php
 Route::view('manager-message', 'pages.about.manager')->name('manager-message'); // view only (UI redesign), content: resources/data/leaders.php
 Route::get('headmistress-message', [HomeController::class, 'headmistressPage'])->name('headmistress-message');
 Route::get('our-team', [HomeController::class, 'teamsPage'])->name('our-team');
@@ -102,6 +104,7 @@ Route::get('careers', [HomeController::class, 'careersPage'])->name('careers');
 Route::post('career/store',[HomeController::class, 'careerstore'])->name('career.store');
 Route::get('star-achievers', [HomeController::class, 'starAchieversPage'])->name('star-achievers');
 Route::get('career/list',[HomeController::class,'get_carees'])->middleware('admin.auth'); // admin only: applicant details
+Route::delete('career/{id}/delete', [HomeController::class, 'deleteCareer'])->middleware('admin.auth')->name('career.delete');
 Route::get('pasch', [HomeController::class, 'paschPage'])->name('pasch');
 
 Route::get('iayp', [HomeController::class, 'iaypPage'])->name('iayp');
@@ -127,3 +130,8 @@ Route::post('teachers/store', [EducatorsController::class, 'store'])->name('admi
 Route::get('/teachers/edit/{id}', [EducatorsController::class, 'edit_teacher'])->name('admin.teacher.edit');
 Route::put('/teachers/update/{id}', [EducatorsController::class, 'update'])->name('admin.teacher.update');
 Route::delete('/teachers/delete/{id}', [EducatorsController::class, 'teacher_delete'])->name('admin.teacher.destroy');
+
+// Academics pages (2026-12-15): one template, text in resources/data/academics.php
+foreach (['activity-calendar', 'education-policy', 'educational-excursions', 'fee-structure'] as $slug) {
+    Route::view($slug, 'pages.academics.info', ['slug' => $slug])->name($slug);
+}

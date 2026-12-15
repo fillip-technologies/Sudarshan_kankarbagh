@@ -11,8 +11,7 @@
 @props(['title' => 'Get in Touch', 'kicker' => 'Admission Enquiry'])
 
 @php
-    $address = 'Sudarshan Central School, Chandmari Road, Kankarbagh, Patna-20, Bihar';
-    $mapSrc = 'https://maps.google.com/maps?q=' . urlencode('Sudarshan Central School, Chandmari Road, Kankarbagh, Patna') . '&z=15&output=embed';
+    $mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14392.862357739185!2d85.12712089075215!3d25.5977514169885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed596ee5e071cd%3A0x3af9375170f5f33b!2sSudarshan%20Central%20School%20(SCS)%2C%20Kankarbagh!5e0!3m2!1sen!2sin!4v1797325397043!5m2!1sen!2sin';
     $mine = old('form_source') === 'inline';           // errors / old values belong to this form
     $val = fn ($k) => $mine ? old($k) : '';
     $classes = ['Pre-Nursery', 'Nursery', 'LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
@@ -113,30 +112,11 @@
                 </form>
             </div>
 
-            {{-- Right: map + address --}}
+            {{-- Right: map --}}
             <div class="relative min-h-[380px] bg-slate-100">
-                <iframe src="{{ $mapSrc }}" title="Map: Sudarshan Central School, Kankarbagh, Patna"
-                    class="absolute inset-0 h-full w-full" style="border:0" loading="lazy" allowfullscreen
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-                <div class="absolute inset-x-3 bottom-3 rounded-xl bg-[#0045B5] p-4 text-white shadow-xl sm:inset-x-5 sm:bottom-5">
-                    <div class="flex items-start gap-3">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-[#0045B5]">
-                            <i class="fas fa-location-dot"></i>
-                        </span>
-                        <div class="min-w-0 text-sm">
-                            <p class="font-semibold">{{ $address }}.</p>
-                            <p class="mt-1 text-white/85">
-                                <a href="tel:+919204759402" class="hover:text-yellow-300">+91 9204759402</a>,
-                                <a href="tel:+919204759408" class="hover:text-yellow-300">+91 9204759408</a>
-                            </p>
-                            <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($address) }}" target="_blank" rel="noopener"
-                                class="mt-2 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-yellow-300 hover:text-white">
-                                Get Directions <i class="fas fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <iframe src="{{ $mapSrc }}" title="Map: Sudarshan Central School (SCS), Kankarbagh, Patna"
+                    class="absolute inset-0 h-full w-full" style="border:0;" loading="lazy" allowfullscreen=""
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
         </div>
     </div>

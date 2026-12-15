@@ -7,6 +7,7 @@ use App\Models\Slider;
 use App\Models\HNews;
 use App\Models\SchoolEvent;
 use App\Models\Gallery;
+use App\Models\MediaCoverage;
 use App\Models\AlumniShow;
 use App\Models\Result;
 use App\Models\Publication;
@@ -37,10 +38,18 @@ class HomeController extends Controller
                 ];
             });
 
-        // Gallery Highlights shows the first 10 photos; entries can hold one photo each, so load enough of them
-        $galleries = Gallery::orderBy('created_at', 'desc')
-            ->take(20)
+        // Gallery Highlights shows 1 photo per category (up to 10 categories)
+        $galleries = Gallery::orderByDesc('created_at')
+            ->orderByDesc('id')
             ->get();
+
+        $allMedia = MediaCoverage::shown()
+            ->get()
+            ->filter(fn ($m) => $m->image && is_file(public_path($m->image)))
+            ->values();
+
+        $mediaCoverages = $allMedia->take(4);
+        $hasMoreMedia = $allMedia->count() > 4;
 
 
         $alumni = AlumniShow::take(10)->get()->map(function ($alumnus) {
@@ -53,7 +62,7 @@ class HomeController extends Controller
         });
 
 
-        return view('pages.home', compact('sliders', 'hnews', 'vnews', 'schoolevent', 'galleries', 'alumni'));
+        return view('pages.home', compact('sliders', 'hnews', 'vnews', 'schoolevent', 'galleries', 'alumni', 'mediaCoverages', 'hasMoreMedia'));
     }
 
     public function contactPage()
@@ -61,7 +70,7 @@ class HomeController extends Controller
         return view('pages.contact.contact');
     }
 
-   public function galleryPage(Request $request)
+    public function galleryPage(Request $request)
     {
         // Use the 'category' query parameter from the filter buttons
         $category = $request->get('category', 'all');
@@ -80,6 +89,13 @@ class HomeController extends Controller
                               ->toArray();
     
         return view('pages.gallery.gallery', compact('projects', 'category', 'galleryTypes'));
+    }
+
+    public function mediaCoveragePage()
+    {
+        $mediaCoverages = MediaCoverage::shown()->paginate(8);
+
+        return view('pages.media-coverage.index', compact('mediaCoverages'));
     }
 
     public function aboutPage()
@@ -441,8 +457,25 @@ class HomeController extends Controller
     }
 
 
-     public function get_carees(){
-        $careers = Career::all();
-        return view('admin.career',compact('careers'));
+    public function get_carees()
+    {
+        $careers = Career::latest()->get();
+        return view('admin.career', compact('careers'));
+    }
+
+    public function deleteCareer($id)
+    {
+        $career = Career::findOrFail($id);
+
+        if ($career->resume && str_starts_with($career->resume, 'resumes/')) {
+            $filePath = public_path($career->resume);
+            if (is_file($filePath)) {
+                @unlink($filePath);
+            }
+        }
+
+        $career->delete();
+
+        return redirect()->back()->with('success', 'Career application deleted successfully.');
     }
 }

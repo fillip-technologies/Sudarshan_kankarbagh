@@ -13,7 +13,7 @@ class GalleryController extends Controller
 {
     public function index()
     {
-        $galleries = Gallery::all();
+        $galleries = Gallery::orderByDesc('created_at')->orderByDesc('id')->paginate(12);
         return view('admin.gallery.index', compact('galleries'));
     }
 

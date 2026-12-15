@@ -76,6 +76,9 @@
                 <li><a href="/founder-message"
                         class="text-white/80 group-hover:text-[#0045B5] transition-colors duration-300">Founder's
                         Message</a></li>
+                <li><a href="/managing-trustee-message"
+                        class="text-white/80 group-hover:text-[#0045B5] transition-colors duration-300">Managing Trustee's
+                        Message</a></li>
                 <li><a href="/manager-message"
                         class="text-white/80 group-hover:text-[#0045B5] transition-colors duration-300">Manager's
                         Message</a></li>
@@ -116,7 +119,7 @@
 
             {{-- Academics (updated 2026-12-10): same items as the desktop menu. '#' = page not made yet. --}}
             <ul x-show="open" x-transition class="mt-3 ml-10 space-y-3 text-base">
-                @foreach ([['Activity Calendar', '#'], ['Education Policy', '#'], ['Educational Excursions', '#'], ['Fee Structure', '#'], ['Image Gallery', '/gallery-view'], ['Transport Facilities', '/transportation']] as [$text, $href])
+                @foreach ([['Activity Calendar', '/activity-calendar'], ['Education Policy', '/education-policy'], ['Educational Excursions', '/educational-excursions'], ['Fee Structure', '/fee-structure']] as [$text, $href])
                     <li><a href="{{ $href }}" @if ($href === '#') onclick="return false;" title="Coming soon" @endif
                             class="text-white/80 group-hover:text-[#0045B5] transition-colors duration-300">{{ $text }}</a></li>
                 @endforeach
@@ -159,11 +162,24 @@
         </li>
 
         <!-- NEWS & EVENTS -->
-        <li class="bg-[#0045B5] border border-white/30 px-4 py-2 hover:bg-yellow-300 group transition-colors duration-300">
-            <a href="{{ url('notices') }}" class="flex items-center gap-4">
-                <i class="fas fa-newspaper text-white w-6 text-center group-hover:text-[#0045B5] transition-colors duration-300"></i>
-                <span class="text-white group-hover:text-[#0045B5] transition-colors duration-300">NEWS & EVENTS</span>
-            </a>
+        <li x-data="{ open: false }" @click="open = !open"
+            class="bg-[#0045B5] border border-white/30 px-4 py-2 hover:bg-yellow-300 group transition-colors duration-300">
+            <div class="flex justify-between items-center cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-newspaper text-white w-6 text-center group-hover:text-[#0045B5] transition-colors duration-300"></i>
+                    <p class="text-white group-hover:text-[#0045B5] transition-colors duration-300">NEWS &amp; EVENTS</p>
+                </div>
+                <button type="button" class="focus:outline-none">
+                    <i :class="open ? 'rotate-90' : ''"
+                        class="fas fa-chevron-right text-xl transition-transform duration-300 transform text-white group-hover:text-[#0045B5]"></i>
+                </button>
+            </div>
+            <ul x-show="open" x-transition @click.stop class="mt-3 ml-10 space-y-2 text-base">
+                <li><a href="{{ url('/notices') }}"
+                        class="text-white/80 group-hover:text-[#0045B5] transition-colors duration-300">Notices</a></li>
+                <li><a href="{{ url('/media-coverage') }}"
+                        class="text-white/80 group-hover:text-[#0045B5] transition-colors duration-300">Media Coverage</a></li>
+            </ul>
         </li>
 
         <!-- IMAGE GALLERY -->

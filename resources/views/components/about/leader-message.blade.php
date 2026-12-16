@@ -3,7 +3,7 @@
     @props key = 'founder' | 'manager' | 'principal' (content in resources/data/leaders.php).
     Master Poppins font, blue #0045B5 / white / yellow.
 --}}
-@props(['key'])
+@props(['key', 'showOthers' => true])
 
 @php
     $all = include resource_path('data/leaders.php');
@@ -70,19 +70,21 @@
             </div>
 
             {{-- Link to the other message --}}
-            @foreach ($others as $other)
-                <a href="{{ url($other['slug']) }}"
-                    class="group {{ $loop->first ? 'mt-12' : 'mt-3' }} flex items-center gap-4 rounded-xl bg-[#F5F8FD] p-4 ring-1 ring-slate-200 transition hover:bg-[#0045B5]">
-                    <img src="{{ asset($other['photo']) }}" alt="{{ $other['name'] }}" style="object-position: {{ $other['focus'] }}"
-                        class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-yellow-400">
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-yellow-500">Also read</p>
-                        <p class="font-semibold text-[#0045B5] group-hover:text-white">{{ $other['label'] }}</p>
-                        <p class="text-sm text-slate-500 group-hover:text-blue-100">{{ $other['name'] }}</p>
-                    </div>
-                    <i class="fas fa-arrow-right text-[#0045B5] group-hover:text-yellow-300"></i>
-                </a>
-            @endforeach
+            @if ($showOthers)
+                @foreach ($others as $other)
+                    <a href="{{ url($other['slug']) }}"
+                        class="group {{ $loop->first ? 'mt-12' : 'mt-3' }} flex items-center gap-4 rounded-xl bg-[#F5F8FD] p-4 ring-1 ring-slate-200 transition hover:bg-[#0045B5]">
+                        <img src="{{ asset($other['photo']) }}" alt="{{ $other['name'] }}" style="object-position: {{ $other['focus'] }}"
+                            class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-yellow-400">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-yellow-500">Also read</p>
+                            <p class="font-semibold text-[#0045B5] group-hover:text-white">{{ $other['label'] }}</p>
+                            <p class="text-sm text-slate-500 group-hover:text-blue-100">{{ $other['name'] }}</p>
+                        </div>
+                        <i class="fas fa-arrow-right text-[#0045B5] group-hover:text-yellow-300"></i>
+                    </a>
+                @endforeach
+            @endif
         </article>
     </div>
 </section>

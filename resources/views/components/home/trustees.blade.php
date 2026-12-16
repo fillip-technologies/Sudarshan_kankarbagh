@@ -10,14 +10,14 @@
 --}}
 @php
     $trustees = [
-        ['name' => 'Sri Prem Chand Singh', 'role' => 'Managing Trustee', 'photo' => 'home/truste-3.jpg', 'focus' => '50% 20%'],
+        ['name' => 'Dr. Coomar Arunodaya', 'role' => 'Managing Trustee', 'photo' => 'home/truste-1.jpg', 'focus' => '50% 12%'],
         ['name' => 'Rajni Singh',          'role' => 'Trustee',          'photo' => 'home/truste-2.jpg', 'focus' => '50% 25%'],
         ['name' => 'Ashirwad Sudarshan',   'role' => 'Trustee',          'photo' => 'home/truste-4.jpg', 'focus' => '50% 22%'],
         ['name' => 'Ayushman Sudarshan',   'role' => 'Trustee',          'photo' => 'home/truste-5.jpg', 'focus' => '50% 22%'],
     ];
 
     // Card on the left under the Foundation intro.
-    $featured = ['name' => 'Dr. Coomar Arunodaya', 'role' => 'Trustee', 'photo' => 'home/truste-1.jpg', 'focus' => '50% 12%'];
+    $featured = ['name' => 'Sri Prem Chand Singh', 'role' => 'Trustee', 'photo' => 'home/truste-3.jpg', 'focus' => '50% 20%'];
 @endphp
 
 <section id="trustees" class="w-full border-b border-white/10 bg-[#0045B5] py-12 sm:py-14 md:py-16">

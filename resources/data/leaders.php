@@ -32,10 +32,10 @@ return [
     'managing-trustee' => [
         'slug' => 'managing-trustee-message',
         'label' => "Managing Trustee's Message",
-        'name' => 'Sri Prem Chand Singh',
+        'name' => 'Dr. Coomar Arunodaya',
         'role' => 'Managing Trustee, Acharya Sudarshan Foundation',
-        'photo' => 'home/truste-3.jpg',
-        'focus' => '50% 20%',
+        'photo' => 'home/truste-1.jpg',
+        'focus' => '50% 12%',
         'intro' => 'Sudarshan Central School is run and managed by Acharya Sudarshan Foundation, a trust committed to supporting the school’s educational objectives and the development of its students.',
         'heading' => 'A Vision Beyond Classrooms',
         'greeting' => null,
@@ -47,7 +47,7 @@ return [
         ],
         'quote' => 'For us, true education is when a child grows not only into a successful individual, but into a good human being with a strong mind, a kind heart and the courage to make a difference.',
         'closing' => 'This is the legacy we wish to build—one child, one value and one brighter future at a time.',
-        'signoff' => ['Warm Regards,', 'Sri Prem Chand Singh', 'Managing Trustee, Acharya Sudarshan Foundation'],
+        'signoff' => ['Warm Regards,', 'Dr. Coomar Arunodaya', 'Managing Trustee, Acharya Sudarshan Foundation'],
     ],
 
     'manager' => [

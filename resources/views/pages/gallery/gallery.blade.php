@@ -50,7 +50,7 @@
 
     <section class="w-full bg-[#F5F8FD] py-12 md:py-16"
         x-data="{
-            cat: 'All',
+            cat: @js($groups->has(request('category')) ? request('category') : 'All'), {{-- opens on ?category=... (homepage "View More") --}}
             page: 1,
             perPage: 12,
             photos: @js($all),

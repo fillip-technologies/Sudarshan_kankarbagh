@@ -18,7 +18,7 @@ class GallerySeeder extends Seeder
     {
         // folder => [gallery type (topic), caption]; listed oldest first, so the last one shows first
         $topics = [
-            'savan'         => ['Sawan', 'Sawan Celebration'],
+            'savan'         => ['Sawan', 'Sawan Mahotsav'],
             'rakshabandhan' => ['Raksha Bandhan', 'Raksha Bandhan Celebration'],
             'janmashtami'   => ['Janmashtami', 'Krishna Janmashtami Celebration'],
             'navratri'      => ['Navratri', 'Navratri Celebration'],

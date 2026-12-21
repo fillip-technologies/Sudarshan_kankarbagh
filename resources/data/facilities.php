@@ -101,7 +101,7 @@ return [
         'tagline' => 'Where Every Book Opens a New World',
         'icon' => 'fa-book-open',
         'home' => 'facilities/library-1.jpg',
-        'page' => 'facilities/library.jpg',
+        'page' => 'facilities/library-inside-photo.png',
         'summary' => 'Age-wise collections for every class group, building a lifelong love for reading.',
         'blocks' => [
             ['lead', 'The library at Sudarshan Central School is a space for knowledge, exploration and independent learning. It offers students a variety of books carefully selected according to their age groups, learning levels and interests.'],

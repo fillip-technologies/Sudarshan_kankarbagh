@@ -50,6 +50,10 @@ class HomeController extends Controller
 
         $mediaCoverages = $allMedia->take(4);
         $hasMoreMedia = $allMedia->count() > 4;
+        $mediaStats = [
+            'total' => $allMedia->count(),
+            'since' => optional($allMedia->pluck('published_date')->filter()->min())->format('Y'),
+        ];
 
 
         $alumni = AlumniShow::take(10)->get()->map(function ($alumnus) {
@@ -62,7 +66,7 @@ class HomeController extends Controller
         });
 
 
-        return view('pages.home', compact('sliders', 'hnews', 'vnews', 'schoolevent', 'galleries', 'alumni', 'mediaCoverages', 'hasMoreMedia'));
+        return view('pages.home', compact('sliders', 'hnews', 'vnews', 'schoolevent', 'galleries', 'alumni', 'mediaCoverages', 'hasMoreMedia', 'mediaStats'));
     }
 
     public function contactPage()

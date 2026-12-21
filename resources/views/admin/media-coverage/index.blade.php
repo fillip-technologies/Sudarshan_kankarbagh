@@ -28,7 +28,17 @@
             @foreach ($items as $item)
                 <div class="bg-white shadow rounded-xl overflow-hidden flex flex-col border border-gray-100">
                     <div class="relative h-48 bg-gray-100">
-                        <img src="{{ asset($item->image) }}" alt="{{ $item->title }}" class="h-full w-full object-cover">
+                        @if ($item->image && is_file(public_path($item->image)))
+                            <img src="{{ asset($item->image) }}" alt="{{ $item->title }}" class="h-full w-full object-cover object-top">
+                        @else
+                            {{-- entry added without its photo (e.g. on the live site): not shown on the website until an image is uploaded --}}
+                            <a href="{{ route('admin.media-coverage.edit', $item) }}"
+                               class="flex h-full w-full flex-col items-center justify-center gap-2 border-2 border-dashed border-orange-300 bg-orange-50 text-orange-600 hover:bg-orange-100">
+                                <i class="fas fa-cloud-upload-alt text-3xl"></i>
+                                <span class="text-sm font-semibold">Image needed</span>
+                                <span class="text-xs text-orange-500">Click to upload the clipping</span>
+                            </a>
+                        @endif
                         <span class="absolute top-2 left-2 rounded px-2 py-0.5 text-xs font-semibold {{ $item->is_active ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-700' }}">
                             {{ $item->is_active ? 'Shown' : 'Hidden' }}
                         </span>

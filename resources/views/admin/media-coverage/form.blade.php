@@ -76,7 +76,12 @@
             <p class="mt-1 text-xs text-gray-500">JPG, PNG, WEBP, or GIF up to 10 MB. Automatically optimized for fast loading.</p>
             @error('image') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
 
-            @if ($editing && $item->image)
+            @if ($editing && $item->image && ! is_file(public_path($item->image)))
+                <p class="mt-3 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-700">
+                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                    No image on the server yet. Upload the clipping above; until then this entry is not shown on the website.
+                </p>
+            @elseif ($editing && $item->image)
                 <div class="mt-3">
                     <p class="text-xs font-medium text-gray-500 mb-1">Current Photo:</p>
                     <img src="{{ asset($item->image) }}" alt="{{ $item->title }}" class="h-36 w-auto rounded-lg border object-cover shadow-sm">

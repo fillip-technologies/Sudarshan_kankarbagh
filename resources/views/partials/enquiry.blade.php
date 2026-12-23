@@ -67,7 +67,7 @@
                         <select name="class" id="classSelect"
                             class="{{ $inputClass }} appearance-none text-slate-800">
                             <option value="" disabled {{ old('class') ? '' : 'selected' }}>Select Class*</option>
-                            @foreach (['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $cls)
+                            @foreach (['Pre-Nursery', 'Nursery', 'LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'] as $cls)
                                 <option value="{{ $cls }}" {{ old('class') == $cls ? 'selected' : '' }}>
                                     {{ $cls }}</option>
                             @endforeach

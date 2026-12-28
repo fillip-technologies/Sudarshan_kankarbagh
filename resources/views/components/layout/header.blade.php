@@ -44,7 +44,7 @@
             ['Notices', '/notices'],
             ['Media Coverage', '/media-coverage'],
         ]],
-        ['label' => 'Image Gallery', 'href' => '/gallery-view'],
+        ['label' => 'Gallery', 'href' => '/gallery-view'],
         ['label' => 'Admission', 'items' => [
             ['Admission Process', '/admission-overview'],
             ['Admission Enquiry', '#open-enquiry'],   // opens the enquiry pop-up form
